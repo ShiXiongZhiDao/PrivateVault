@@ -15,6 +15,9 @@ use vault_manager_media::{ByteRange, parse_asset_id};
 
 use crate::{AppState, SafeError};
 
+/// 单次 Range 响应的字节上限。媒体经自定义协议交给 WebView，一次返回超大区间会把
+/// 整个明文读进内存；超限时截断为可续传的分片（见 [`resolve_bounds`]）而不是报 416。
+/// 无 Range 的整文件请求不受此限制（PDF.js 依赖它拿到完整内容）。
 const MAX_MEDIA_RESPONSE_BYTES: u64 = 64 * 1024 * 1024;
 
 #[derive(Serialize)]
@@ -335,7 +338,7 @@ fn handle_media_request_for_manager(
         },
     };
     let bounds = match range {
-        Some(range) => match range.resolve(total_length) {
+        Some(range) => match resolve_bounds(range, total_length) {
             Some(bounds) => Some(bounds),
             None => {
                 return response_with_headers(
@@ -345,19 +348,16 @@ fn handle_media_request_for_manager(
                 );
             }
         },
-        None => (total_length > 0).then_some((0, total_length - 1)),
+        None if total_length == 0 => None,
+        // 无 Range 的整文件请求必须返回完整内容与真实 Content-Length：PDF.js 的首个请求
+        // 就是不带 Range 的 GET（见 pdf.mjs 的 fetch_stream），它按 Content-Length 认定
+        // 文件大小并据此启用分块；这里截断会被当成完整文件解析成无效 PDF。
+        None => Some((0, total_length - 1)),
     };
     let (start, selected_length) = match bounds {
         Some((start, end)) => (start, end - start + 1),
         None => (0, 0),
     };
-    if selected_length > MAX_MEDIA_RESPONSE_BYTES {
-        return response_with_headers(
-            StatusCode::RANGE_NOT_SATISFIABLE,
-            range_error_headers(total_length),
-            Vec::new(),
-        );
-    }
 
     let body = if request.method() == Method::HEAD {
         Vec::new()
@@ -379,12 +379,20 @@ fn handle_media_request_for_manager(
     if let Err(error) = manager.validate_asset_reader(&path.token, path.asset_id) {
         return error_response(error);
     }
-    let status = if range.is_some() {
+    let status = if range.is_some() || selected_length != total_length {
         StatusCode::PARTIAL_CONTENT
     } else {
         StatusCode::OK
     };
     response_with_headers(status, media_headers(&mime, total_length, bounds), body)
+}
+
+/// 把请求区间收敛到 [`MAX_MEDIA_RESPONSE_BYTES`] 以内：服务器允许返回比请求更短的
+/// 区间，客户端（PDF.js、mpv）会继续发后续 Range。返回 `None` 表示区间确实不可满足。
+fn resolve_bounds(range: ByteRange, total_length: u64) -> Option<(u64, u64)> {
+    let (start, end) = range.resolve(total_length)?;
+    let end = end.min(start.saturating_add(MAX_MEDIA_RESPONSE_BYTES - 1));
+    Some((start, end))
 }
 
 fn error_response(error: VaultError) -> Response<Vec<u8>> {
@@ -447,6 +455,71 @@ mod tests {
             builder = builder.header(header::RANGE, range);
         }
         builder.body(Vec::new()).unwrap()
+    }
+
+    #[test]
+    fn large_assets_support_ranges_and_full_downloads() {
+        // 复现：173 MiB 的 PDF 曾因 Range 超过 64 MiB 上限被回 416；截断整文件响应又会让
+        // PDF.js 按错误的 Content-Length 解析出 "Invalid PDF structure"。
+        const SIZE: usize = 64 * 1024 * 1024 + 1;
+        let temp = vault_manager_testkit::fixture::TestDir::new().unwrap();
+        let source = temp.path().join("large.pdf");
+        fs::write(&source, vec![0x5au8; SIZE]).unwrap();
+        let manager = ManagerService::new();
+        manager
+            .create_vault(temp.path(), "Large", "correct horse battery staple")
+            .unwrap();
+        manager
+            .import_files(
+                std::slice::from_ref(&source),
+                [0; 16],
+                ImportOptions::default(),
+                &mut |_| {},
+                &CancellationToken::default(),
+            )
+            .unwrap();
+        let asset = manager
+            .list_assets(&AssetQuery {
+                limit: 10,
+                ..AssetQuery::default()
+            })
+            .unwrap()
+            .assets
+            .into_iter()
+            .find(|asset| asset.name.as_str() == "large.pdf")
+            .unwrap();
+        let ticket = manager.open_asset_reader(&asset.asset_id).unwrap();
+
+        let response = handle_media_request_for_manager(
+            &manager,
+            &request(Method::GET, &ticket.stream_url, Some("bytes=0-")),
+        );
+        assert_eq!(response.status(), StatusCode::PARTIAL_CONTENT);
+        assert_eq!(
+            response.headers()[header::CONTENT_RANGE],
+            format!("bytes 0-{}/{SIZE}", MAX_MEDIA_RESPONSE_BYTES - 1)
+        );
+        assert_eq!(response.body().len() as u64, MAX_MEDIA_RESPONSE_BYTES);
+
+        // 无 Range 的整文件请求返回完整内容与真实长度：PDF.js 靠它认定文件大小。
+        let response = handle_media_request_for_manager(
+            &manager,
+            &request(Method::GET, &ticket.stream_url, None),
+        );
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(response.body().len(), SIZE);
+        assert_eq!(response.headers()[header::CONTENT_LENGTH], SIZE.to_string());
+
+        // 超出末尾的区间仍然是真正的 416。
+        let response = handle_media_request_for_manager(
+            &manager,
+            &request(
+                Method::GET,
+                &ticket.stream_url,
+                Some(&format!("bytes={SIZE}-")),
+            ),
+        );
+        assert_eq!(response.status(), StatusCode::RANGE_NOT_SATISFIABLE);
     }
 
     #[test]

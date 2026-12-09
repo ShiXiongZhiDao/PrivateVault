@@ -3,17 +3,19 @@
 // 用法：
 //   node scripts/generate-latest-json.mjs \
 //     --tag v2.1.0 \
-//     --sig "release/Private Vault_2.1.0_x64-setup.exe.sig" \
+//     --sig "release/Private.Vault_2.1.0_x64-setup.exe.sig" \
 //     --notes RELEASE_NOTES.md \
 //     --repo ShiXiongZhiDao/PrivateVault \
-//     --asset "Private Vault_2.1.0_x64-setup.exe" \
+//     --asset "Private.Vault_2.1.0_x64-setup.exe" \
 //     --output release/latest.json
 //
 // 约定：
 // - tag 必须是 v*.*.*，写入清单的 version 不带 v。
 // - notes 只取 RELEASE_NOTES.md 的「本版要点 / Highlights」区块；缺失时留空，
 //   完整发布说明仍在 Release 页。
-// - 安装包文件名含空格，URL 必须百分号编码。
+// - 安装包文件名不能含空白：GitHub 会把 Release 资产名里的空格改写成点，
+//   清单里的 URL 就会和真实资产对不上（更新 404）。URL 仍然做百分号编码，
+//   以兼容其它需要转义的字符。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -40,6 +42,11 @@ export function buildManifest({ tag, repo, asset, signature, notesText, pubDate 
   }
   if (!asset || !asset.endsWith('-setup.exe')) {
     throw new Error(`--asset 必须是 NSIS 安装包文件名，收到：${asset || '<空>'}`);
+  }
+  if (/\s/.test(asset)) {
+    throw new Error(
+      `--asset 不能含空白（GitHub 会把资产名里的空格改写成点，更新 URL 会 404）：${asset}`,
+    );
   }
   const key = signature?.trim();
   if (!key) throw new Error('签名文件为空：检查 TAURI_SIGNING_PRIVATE_KEY 是否配好');
