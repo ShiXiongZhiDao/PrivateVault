@@ -1,0 +1,18 @@
+[package]
+name = "vault-manager-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-manager-format.workspace = true
+vault-testkit.workspace = true
+vault-crypto.workspace = true
+vault-security.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

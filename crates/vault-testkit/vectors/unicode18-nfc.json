@@ -1,0 +1,1237 @@
+{
+  "source": {
+    "name": "Unicode 18.0.0 NormalizationTest.txt",
+    "url": "https://www.unicode.org/Public/18.0.0/ucd/NormalizationTest.txt",
+    "sha256": "25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3",
+    "unicode_version": "18.0.0",
+    "selection": "Rows where Python Unicode 15.1.0 NFC differs from the official Unicode 18.0.0 NFC column",
+    "python_unicode_version": "15.1.0"
+  },
+  "case_count": 204,
+  "cases": [
+    {
+      "line": 17585,
+      "source_hex": "61d6b1d6b0e0a58dd78862",
+      "nfd_hex": "61e0a58dd6b0d788d6b162",
+      "nfc_hex": "61e0a58dd6b0d788d6b162"
+    },
+    {
+      "line": 17586,
+      "source_hex": "61d788d6b1d6b0e0a58d62",
+      "nfd_hex": "61e0a58dd788d6b0d6b162",
+      "nfc_hex": "61e0a58dd788d6b0d6b162"
+    },
+    {
+      "line": 17587,
+      "source_hex": "61d6bdd6bcd6bbd78962",
+      "nfd_hex": "61d6bbd6bcd789d6bd62",
+      "nfc_hex": "61d6bbd6bcd789d6bd62"
+    },
+    {
+      "line": 17588,
+      "source_hex": "61d789d6bdd6bcd6bb62",
+      "nfd_hex": "61d6bbd789d6bcd6bd62",
+      "nfc_hex": "61d6bbd789d6bcd6bd62"
+    },
+    {
+      "line": 17817,
+      "source_hex": "61cc95cc80d6aee0a29762",
+      "nfd_hex": "61d6aecc80e0a297cc9562",
+      "nfc_hex": "c3a0d6aee0a297cc9562"
+    },
+    {
+      "line": 17818,
+      "source_hex": "61e0a297cc95cc80d6ae62",
+      "nfd_hex": "61d6aee0a297cc80cc9562",
+      "nfc_hex": "61d6aee0a297cc80cc9562"
+    },
+    {
+      "line": 18175,
+      "source_hex": "61cc95cc80d6aee1ab8f62",
+      "nfd_hex": "61d6aecc80e1ab8fcc9562",
+      "nfc_hex": "c3a0d6aee1ab8fcc9562"
+    },
+    {
+      "line": 18176,
+      "source_hex": "61e1ab8fcc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab8fcc80cc9562",
+      "nfc_hex": "61d6aee1ab8fcc80cc9562"
+    },
+    {
+      "line": 18177,
+      "source_hex": "61cc95cc80d6aee1ab9062",
+      "nfd_hex": "61d6aecc80e1ab90cc9562",
+      "nfc_hex": "c3a0d6aee1ab90cc9562"
+    },
+    {
+      "line": 18178,
+      "source_hex": "61e1ab90cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab90cc80cc9562",
+      "nfc_hex": "61d6aee1ab90cc80cc9562"
+    },
+    {
+      "line": 18179,
+      "source_hex": "61cc95cc80d6aee1ab9162",
+      "nfd_hex": "61d6aecc80e1ab91cc9562",
+      "nfc_hex": "c3a0d6aee1ab91cc9562"
+    },
+    {
+      "line": 18180,
+      "source_hex": "61e1ab91cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab91cc80cc9562",
+      "nfc_hex": "61d6aee1ab91cc80cc9562"
+    },
+    {
+      "line": 18181,
+      "source_hex": "61cc95cc80d6aee1ab9262",
+      "nfd_hex": "61d6aecc80e1ab92cc9562",
+      "nfc_hex": "c3a0d6aee1ab92cc9562"
+    },
+    {
+      "line": 18182,
+      "source_hex": "61e1ab92cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab92cc80cc9562",
+      "nfc_hex": "61d6aee1ab92cc80cc9562"
+    },
+    {
+      "line": 18183,
+      "source_hex": "61cc95cc80d6aee1ab9362",
+      "nfd_hex": "61d6aecc80e1ab93cc9562",
+      "nfc_hex": "c3a0d6aee1ab93cc9562"
+    },
+    {
+      "line": 18184,
+      "source_hex": "61e1ab93cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab93cc80cc9562",
+      "nfc_hex": "61d6aee1ab93cc80cc9562"
+    },
+    {
+      "line": 18185,
+      "source_hex": "61cc95cc80d6aee1ab9462",
+      "nfd_hex": "61d6aecc80e1ab94cc9562",
+      "nfc_hex": "c3a0d6aee1ab94cc9562"
+    },
+    {
+      "line": 18186,
+      "source_hex": "61e1ab94cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab94cc80cc9562",
+      "nfc_hex": "61d6aee1ab94cc80cc9562"
+    },
+    {
+      "line": 18187,
+      "source_hex": "61cc95cc80d6aee1ab9562",
+      "nfd_hex": "61d6aecc80e1ab95cc9562",
+      "nfc_hex": "c3a0d6aee1ab95cc9562"
+    },
+    {
+      "line": 18188,
+      "source_hex": "61e1ab95cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab95cc80cc9562",
+      "nfc_hex": "61d6aee1ab95cc80cc9562"
+    },
+    {
+      "line": 18189,
+      "source_hex": "61cc95cc80d6aee1ab9662",
+      "nfd_hex": "61d6aecc80e1ab96cc9562",
+      "nfc_hex": "c3a0d6aee1ab96cc9562"
+    },
+    {
+      "line": 18190,
+      "source_hex": "61e1ab96cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab96cc80cc9562",
+      "nfc_hex": "61d6aee1ab96cc80cc9562"
+    },
+    {
+      "line": 18191,
+      "source_hex": "61cc95cc80d6aee1ab9762",
+      "nfd_hex": "61d6aecc80e1ab97cc9562",
+      "nfc_hex": "c3a0d6aee1ab97cc9562"
+    },
+    {
+      "line": 18192,
+      "source_hex": "61e1ab97cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab97cc80cc9562",
+      "nfc_hex": "61d6aee1ab97cc80cc9562"
+    },
+    {
+      "line": 18193,
+      "source_hex": "61cc95cc80d6aee1ab9862",
+      "nfd_hex": "61d6aecc80e1ab98cc9562",
+      "nfc_hex": "c3a0d6aee1ab98cc9562"
+    },
+    {
+      "line": 18194,
+      "source_hex": "61e1ab98cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab98cc80cc9562",
+      "nfc_hex": "61d6aee1ab98cc80cc9562"
+    },
+    {
+      "line": 18195,
+      "source_hex": "61cc95cc80d6aee1ab9962",
+      "nfd_hex": "61d6aecc80e1ab99cc9562",
+      "nfc_hex": "c3a0d6aee1ab99cc9562"
+    },
+    {
+      "line": 18196,
+      "source_hex": "61e1ab99cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab99cc80cc9562",
+      "nfc_hex": "61d6aee1ab99cc80cc9562"
+    },
+    {
+      "line": 18197,
+      "source_hex": "61cc95cc80d6aee1ab9a62",
+      "nfd_hex": "61d6aecc80e1ab9acc9562",
+      "nfc_hex": "c3a0d6aee1ab9acc9562"
+    },
+    {
+      "line": 18198,
+      "source_hex": "61e1ab9acc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab9acc80cc9562",
+      "nfc_hex": "61d6aee1ab9acc80cc9562"
+    },
+    {
+      "line": 18199,
+      "source_hex": "61cc95cc80d6aee1ab9b62",
+      "nfd_hex": "61d6aecc80e1ab9bcc9562",
+      "nfc_hex": "c3a0d6aee1ab9bcc9562"
+    },
+    {
+      "line": 18200,
+      "source_hex": "61e1ab9bcc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab9bcc80cc9562",
+      "nfc_hex": "61d6aee1ab9bcc80cc9562"
+    },
+    {
+      "line": 18201,
+      "source_hex": "61cc95cc80d6aee1ab9c62",
+      "nfd_hex": "61d6aecc80e1ab9ccc9562",
+      "nfc_hex": "c3a0d6aee1ab9ccc9562"
+    },
+    {
+      "line": 18202,
+      "source_hex": "61e1ab9ccc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab9ccc80cc9562",
+      "nfc_hex": "61d6aee1ab9ccc80cc9562"
+    },
+    {
+      "line": 18203,
+      "source_hex": "61d69acc96e1b7bae1ab9d62",
+      "nfd_hex": "61e1b7bacc96e1ab9dd69a62",
+      "nfc_hex": "61e1b7bacc96e1ab9dd69a62"
+    },
+    {
+      "line": 18204,
+      "source_hex": "61e1ab9dd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7bae1ab9dcc96d69a62",
+      "nfc_hex": "61e1b7bae1ab9dcc96d69a62"
+    },
+    {
+      "line": 18205,
+      "source_hex": "61cc95cc80d6aee1ab9e62",
+      "nfd_hex": "61d6aecc80e1ab9ecc9562",
+      "nfc_hex": "c3a0d6aee1ab9ecc9562"
+    },
+    {
+      "line": 18206,
+      "source_hex": "61e1ab9ecc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab9ecc80cc9562",
+      "nfc_hex": "61d6aee1ab9ecc80cc9562"
+    },
+    {
+      "line": 18207,
+      "source_hex": "61cc95cc80d6aee1ab9f62",
+      "nfd_hex": "61d6aecc80e1ab9fcc9562",
+      "nfc_hex": "c3a0d6aee1ab9fcc9562"
+    },
+    {
+      "line": 18208,
+      "source_hex": "61e1ab9fcc95cc80d6ae62",
+      "nfd_hex": "61d6aee1ab9fcc80cc9562",
+      "nfc_hex": "61d6aee1ab9fcc80cc9562"
+    },
+    {
+      "line": 18209,
+      "source_hex": "61cc95cc80d6aee1aba062",
+      "nfd_hex": "61d6aecc80e1aba0cc9562",
+      "nfc_hex": "c3a0d6aee1aba0cc9562"
+    },
+    {
+      "line": 18210,
+      "source_hex": "61e1aba0cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba0cc80cc9562",
+      "nfc_hex": "61d6aee1aba0cc80cc9562"
+    },
+    {
+      "line": 18211,
+      "source_hex": "61cc95cc80d6aee1aba162",
+      "nfd_hex": "61d6aecc80e1aba1cc9562",
+      "nfc_hex": "c3a0d6aee1aba1cc9562"
+    },
+    {
+      "line": 18212,
+      "source_hex": "61e1aba1cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba1cc80cc9562",
+      "nfc_hex": "61d6aee1aba1cc80cc9562"
+    },
+    {
+      "line": 18213,
+      "source_hex": "61cc95cc80d6aee1aba262",
+      "nfd_hex": "61d6aecc80e1aba2cc9562",
+      "nfc_hex": "c3a0d6aee1aba2cc9562"
+    },
+    {
+      "line": 18214,
+      "source_hex": "61e1aba2cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba2cc80cc9562",
+      "nfc_hex": "61d6aee1aba2cc80cc9562"
+    },
+    {
+      "line": 18215,
+      "source_hex": "61cc95cc80d6aee1aba362",
+      "nfd_hex": "61d6aecc80e1aba3cc9562",
+      "nfc_hex": "c3a0d6aee1aba3cc9562"
+    },
+    {
+      "line": 18216,
+      "source_hex": "61e1aba3cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba3cc80cc9562",
+      "nfc_hex": "61d6aee1aba3cc80cc9562"
+    },
+    {
+      "line": 18217,
+      "source_hex": "61cc95cc80d6aee1aba462",
+      "nfd_hex": "61d6aecc80e1aba4cc9562",
+      "nfc_hex": "c3a0d6aee1aba4cc9562"
+    },
+    {
+      "line": 18218,
+      "source_hex": "61e1aba4cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba4cc80cc9562",
+      "nfc_hex": "61d6aee1aba4cc80cc9562"
+    },
+    {
+      "line": 18219,
+      "source_hex": "61cc95cc80d6aee1aba562",
+      "nfd_hex": "61d6aecc80e1aba5cc9562",
+      "nfc_hex": "c3a0d6aee1aba5cc9562"
+    },
+    {
+      "line": 18220,
+      "source_hex": "61e1aba5cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba5cc80cc9562",
+      "nfc_hex": "61d6aee1aba5cc80cc9562"
+    },
+    {
+      "line": 18221,
+      "source_hex": "61d69acc96e1b7bae1aba662",
+      "nfd_hex": "61e1b7bacc96e1aba6d69a62",
+      "nfc_hex": "61e1b7bacc96e1aba6d69a62"
+    },
+    {
+      "line": 18222,
+      "source_hex": "61e1aba6d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7bae1aba6cc96d69a62",
+      "nfc_hex": "61e1b7bae1aba6cc96d69a62"
+    },
+    {
+      "line": 18223,
+      "source_hex": "61cc95cc80d6aee1aba762",
+      "nfd_hex": "61d6aecc80e1aba7cc9562",
+      "nfc_hex": "c3a0d6aee1aba7cc9562"
+    },
+    {
+      "line": 18224,
+      "source_hex": "61e1aba7cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba7cc80cc9562",
+      "nfc_hex": "61d6aee1aba7cc80cc9562"
+    },
+    {
+      "line": 18225,
+      "source_hex": "61cc95cc80d6aee1aba862",
+      "nfd_hex": "61d6aecc80e1aba8cc9562",
+      "nfc_hex": "c3a0d6aee1aba8cc9562"
+    },
+    {
+      "line": 18226,
+      "source_hex": "61e1aba8cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba8cc80cc9562",
+      "nfc_hex": "61d6aee1aba8cc80cc9562"
+    },
+    {
+      "line": 18227,
+      "source_hex": "61cc95cc80d6aee1aba962",
+      "nfd_hex": "61d6aecc80e1aba9cc9562",
+      "nfc_hex": "c3a0d6aee1aba9cc9562"
+    },
+    {
+      "line": 18228,
+      "source_hex": "61e1aba9cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1aba9cc80cc9562",
+      "nfc_hex": "61d6aee1aba9cc80cc9562"
+    },
+    {
+      "line": 18229,
+      "source_hex": "61cc95cc80d6aee1abaa62",
+      "nfd_hex": "61d6aecc80e1abaacc9562",
+      "nfc_hex": "c3a0d6aee1abaacc9562"
+    },
+    {
+      "line": 18230,
+      "source_hex": "61e1abaacc95cc80d6ae62",
+      "nfd_hex": "61d6aee1abaacc80cc9562",
+      "nfc_hex": "61d6aee1abaacc80cc9562"
+    },
+    {
+      "line": 18231,
+      "source_hex": "61cd85cd9dcd9ce1abab62",
+      "nfd_hex": "61cd9ccd9de1ababcd8562",
+      "nfc_hex": "61cd9ccd9de1ababcd8562"
+    },
+    {
+      "line": 18232,
+      "source_hex": "61e1ababcd85cd9dcd9c62",
+      "nfd_hex": "61cd9ce1ababcd9dcd8562",
+      "nfc_hex": "61cd9ce1ababcd9dcd8562"
+    },
+    {
+      "line": 18233,
+      "source_hex": "61cc95cc80d6aee1abac62",
+      "nfd_hex": "61d6aecc80e1abaccc9562",
+      "nfc_hex": "c3a0d6aee1abaccc9562"
+    },
+    {
+      "line": 18234,
+      "source_hex": "61e1abaccc95cc80d6ae62",
+      "nfd_hex": "61d6aee1abaccc80cc9562",
+      "nfc_hex": "61d6aee1abaccc80cc9562"
+    },
+    {
+      "line": 18235,
+      "source_hex": "61cc95cc80d6aee1abad62",
+      "nfd_hex": "61d6aecc80e1abadcc9562",
+      "nfc_hex": "c3a0d6aee1abadcc9562"
+    },
+    {
+      "line": 18236,
+      "source_hex": "61e1abadcc95cc80d6ae62",
+      "nfd_hex": "61d6aee1abadcc80cc9562",
+      "nfc_hex": "61d6aee1abadcc80cc9562"
+    },
+    {
+      "line": 18237,
+      "source_hex": "61d69acc96e1b7bae1abae62",
+      "nfd_hex": "61e1b7bacc96e1abaed69a62",
+      "nfc_hex": "61e1b7bacc96e1abaed69a62"
+    },
+    {
+      "line": 18238,
+      "source_hex": "61e1abaed69acc96e1b7ba62",
+      "nfd_hex": "61e1b7bae1abaecc96d69a62",
+      "nfc_hex": "61e1b7bae1abaecc96d69a62"
+    },
+    {
+      "line": 18239,
+      "source_hex": "61d69acc96e1b7bae1abaf62",
+      "nfd_hex": "61e1b7bacc96e1abafd69a62",
+      "nfc_hex": "61e1b7bacc96e1abafd69a62"
+    },
+    {
+      "line": 18240,
+      "source_hex": "61e1abafd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7bae1abafcc96d69a62",
+      "nfc_hex": "61e1b7bae1abafcc96d69a62"
+    },
+    {
+      "line": 18241,
+      "source_hex": "61cc95cc80d6aee1abb062",
+      "nfd_hex": "61d6aecc80e1abb0cc9562",
+      "nfc_hex": "c3a0d6aee1abb0cc9562"
+    },
+    {
+      "line": 18242,
+      "source_hex": "61e1abb0cc95cc80d6ae62",
+      "nfd_hex": "61d6aee1abb0cc80cc9562",
+      "nfc_hex": "61d6aee1abb0cc80cc9562"
+    },
+    {
+      "line": 18777,
+      "source_hex": "61cc95cc80d6aef090b5a962",
+      "nfd_hex": "61d6aecc80f090b5a9cc9562",
+      "nfc_hex": "c3a0d6aef090b5a9cc9562"
+    },
+    {
+      "line": 18778,
+      "source_hex": "61f090b5a9cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090b5a9cc80cc9562",
+      "nfc_hex": "61d6aef090b5a9cc80cc9562"
+    },
+    {
+      "line": 18779,
+      "source_hex": "61cc95cc80d6aef090b5aa62",
+      "nfd_hex": "61d6aecc80f090b5aacc9562",
+      "nfc_hex": "c3a0d6aef090b5aacc9562"
+    },
+    {
+      "line": 18780,
+      "source_hex": "61f090b5aacc95cc80d6ae62",
+      "nfd_hex": "61d6aef090b5aacc80cc9562",
+      "nfc_hex": "61d6aef090b5aacc80cc9562"
+    },
+    {
+      "line": 18781,
+      "source_hex": "61cc95cc80d6aef090b5ab62",
+      "nfd_hex": "61d6aecc80f090b5abcc9562",
+      "nfc_hex": "c3a0d6aef090b5abcc9562"
+    },
+    {
+      "line": 18782,
+      "source_hex": "61f090b5abcc95cc80d6ae62",
+      "nfd_hex": "61d6aef090b5abcc80cc9562",
+      "nfc_hex": "61d6aef090b5abcc80cc9562"
+    },
+    {
+      "line": 18783,
+      "source_hex": "61cc95cc80d6aef090b5ac62",
+      "nfd_hex": "61d6aecc80f090b5accc9562",
+      "nfc_hex": "c3a0d6aef090b5accc9562"
+    },
+    {
+      "line": 18784,
+      "source_hex": "61f090b5accc95cc80d6ae62",
+      "nfd_hex": "61d6aef090b5accc80cc9562",
+      "nfc_hex": "61d6aef090b5accc80cc9562"
+    },
+    {
+      "line": 18785,
+      "source_hex": "61cc95cc80d6aef090b5ad62",
+      "nfd_hex": "61d6aecc80f090b5adcc9562",
+      "nfc_hex": "c3a0d6aef090b5adcc9562"
+    },
+    {
+      "line": 18786,
+      "source_hex": "61f090b5adcc95cc80d6ae62",
+      "nfd_hex": "61d6aef090b5adcc80cc9562",
+      "nfc_hex": "61d6aef090b5adcc80cc9562"
+    },
+    {
+      "line": 18791,
+      "source_hex": "61cc95cc80d6aef090bb8b62",
+      "nfd_hex": "61d6aecc80f090bb8bcc9562",
+      "nfc_hex": "c3a0d6aef090bb8bcc9562"
+    },
+    {
+      "line": 18792,
+      "source_hex": "61f090bb8bcc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bb8bcc80cc9562",
+      "nfc_hex": "61d6aef090bb8bcc80cc9562"
+    },
+    {
+      "line": 18793,
+      "source_hex": "61d69acc96e1b7baf090bb8c62",
+      "nfd_hex": "61e1b7bacc96f090bb8cd69a62",
+      "nfc_hex": "61e1b7bacc96f090bb8cd69a62"
+    },
+    {
+      "line": 18794,
+      "source_hex": "61f090bb8cd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bb8ccc96d69a62",
+      "nfc_hex": "61e1b7baf090bb8ccc96d69a62"
+    },
+    {
+      "line": 18795,
+      "source_hex": "61d69acc96e1b7baf090bb8d62",
+      "nfd_hex": "61e1b7bacc96f090bb8dd69a62",
+      "nfc_hex": "61e1b7bacc96f090bb8dd69a62"
+    },
+    {
+      "line": 18796,
+      "source_hex": "61f090bb8dd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bb8dcc96d69a62",
+      "nfc_hex": "61e1b7baf090bb8dcc96d69a62"
+    },
+    {
+      "line": 18797,
+      "source_hex": "61cc95cc80d6aef090bb8e62",
+      "nfd_hex": "61d6aecc80f090bb8ecc9562",
+      "nfc_hex": "c3a0d6aef090bb8ecc9562"
+    },
+    {
+      "line": 18798,
+      "source_hex": "61f090bb8ecc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bb8ecc80cc9562",
+      "nfc_hex": "61d6aef090bb8ecc80cc9562"
+    },
+    {
+      "line": 18799,
+      "source_hex": "61cc95cc80d6aef090bb8f62",
+      "nfd_hex": "61d6aecc80f090bb8fcc9562",
+      "nfc_hex": "c3a0d6aef090bb8fcc9562"
+    },
+    {
+      "line": 18800,
+      "source_hex": "61f090bb8fcc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bb8fcc80cc9562",
+      "nfc_hex": "61d6aef090bb8fcc80cc9562"
+    },
+    {
+      "line": 18801,
+      "source_hex": "61d69acc96e1b7baf090bbb062",
+      "nfd_hex": "61e1b7bacc96f090bbb0d69a62",
+      "nfc_hex": "61e1b7bacc96f090bbb0d69a62"
+    },
+    {
+      "line": 18802,
+      "source_hex": "61f090bbb0d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbb0cc96d69a62",
+      "nfc_hex": "61e1b7baf090bbb0cc96d69a62"
+    },
+    {
+      "line": 18803,
+      "source_hex": "61d69acc96e1b7baf090bbb162",
+      "nfd_hex": "61e1b7bacc96f090bbb1d69a62",
+      "nfc_hex": "61e1b7bacc96f090bbb1d69a62"
+    },
+    {
+      "line": 18804,
+      "source_hex": "61f090bbb1d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbb1cc96d69a62",
+      "nfc_hex": "61e1b7baf090bbb1cc96d69a62"
+    },
+    {
+      "line": 18805,
+      "source_hex": "61d69acc96e1b7baf090bbb262",
+      "nfd_hex": "61e1b7bacc96f090bbb2d69a62",
+      "nfc_hex": "61e1b7bacc96f090bbb2d69a62"
+    },
+    {
+      "line": 18806,
+      "source_hex": "61f090bbb2d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbb2cc96d69a62",
+      "nfc_hex": "61e1b7baf090bbb2cc96d69a62"
+    },
+    {
+      "line": 18807,
+      "source_hex": "61cc95cc80d6aef090bbb362",
+      "nfd_hex": "61d6aecc80f090bbb3cc9562",
+      "nfc_hex": "c3a0d6aef090bbb3cc9562"
+    },
+    {
+      "line": 18808,
+      "source_hex": "61f090bbb3cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bbb3cc80cc9562",
+      "nfc_hex": "61d6aef090bbb3cc80cc9562"
+    },
+    {
+      "line": 18809,
+      "source_hex": "61d69acc96e1b7baf090bbb462",
+      "nfd_hex": "61e1b7bacc96f090bbb4d69a62",
+      "nfc_hex": "61e1b7bacc96f090bbb4d69a62"
+    },
+    {
+      "line": 18810,
+      "source_hex": "61f090bbb4d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbb4cc96d69a62",
+      "nfc_hex": "61e1b7baf090bbb4cc96d69a62"
+    },
+    {
+      "line": 18811,
+      "source_hex": "61cc95cc80d6aef090bbb562",
+      "nfd_hex": "61d6aecc80f090bbb5cc9562",
+      "nfc_hex": "c3a0d6aef090bbb5cc9562"
+    },
+    {
+      "line": 18812,
+      "source_hex": "61f090bbb5cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bbb5cc80cc9562",
+      "nfc_hex": "61d6aef090bbb5cc80cc9562"
+    },
+    {
+      "line": 18813,
+      "source_hex": "61d69acc96e1b7baf090bbb662",
+      "nfd_hex": "61e1b7bacc96f090bbb6d69a62",
+      "nfc_hex": "61e1b7bacc96f090bbb6d69a62"
+    },
+    {
+      "line": 18814,
+      "source_hex": "61f090bbb6d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbb6cc96d69a62",
+      "nfc_hex": "61e1b7baf090bbb6cc96d69a62"
+    },
+    {
+      "line": 18815,
+      "source_hex": "61cc95cc80d6aef090bbb762",
+      "nfd_hex": "61d6aecc80f090bbb7cc9562",
+      "nfc_hex": "c3a0d6aef090bbb7cc9562"
+    },
+    {
+      "line": 18816,
+      "source_hex": "61f090bbb7cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bbb7cc80cc9562",
+      "nfc_hex": "61d6aef090bbb7cc80cc9562"
+    },
+    {
+      "line": 18817,
+      "source_hex": "61cc95cc80d6aef090bbb862",
+      "nfd_hex": "61d6aecc80f090bbb8cc9562",
+      "nfc_hex": "c3a0d6aef090bbb8cc9562"
+    },
+    {
+      "line": 18818,
+      "source_hex": "61f090bbb8cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bbb8cc80cc9562",
+      "nfc_hex": "61d6aef090bbb8cc80cc9562"
+    },
+    {
+      "line": 18819,
+      "source_hex": "61cc95cc80d6aef090bbb962",
+      "nfd_hex": "61d6aecc80f090bbb9cc9562",
+      "nfc_hex": "c3a0d6aef090bbb9cc9562"
+    },
+    {
+      "line": 18820,
+      "source_hex": "61f090bbb9cc95cc80d6ae62",
+      "nfd_hex": "61d6aef090bbb9cc80cc9562",
+      "nfc_hex": "61d6aef090bbb9cc80cc9562"
+    },
+    {
+      "line": 18821,
+      "source_hex": "61d69acc96e1b7baf090bbba62",
+      "nfd_hex": "61e1b7bacc96f090bbbad69a62",
+      "nfc_hex": "61e1b7bacc96f090bbbad69a62"
+    },
+    {
+      "line": 18822,
+      "source_hex": "61f090bbbad69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbbacc96d69a62",
+      "nfc_hex": "61e1b7baf090bbbacc96d69a62"
+    },
+    {
+      "line": 18823,
+      "source_hex": "61d69acc96e1b7baf090bbbb62",
+      "nfd_hex": "61e1b7bacc96f090bbbbd69a62",
+      "nfc_hex": "61e1b7bacc96f090bbbbd69a62"
+    },
+    {
+      "line": 18824,
+      "source_hex": "61f090bbbbd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf090bbbbcc96d69a62",
+      "nfc_hex": "61e1b7baf090bbbbcc96d69a62"
+    },
+    {
+      "line": 18925,
+      "source_hex": "61d6b0e0a58de38299f0918f8e62",
+      "nfd_hex": "61e38299e0a58df0918f8ed6b062",
+      "nfc_hex": "61e38299e0a58df0918f8ed6b062"
+    },
+    {
+      "line": 18926,
+      "source_hex": "61f0918f8ed6b0e0a58de3829962",
+      "nfd_hex": "61e38299f0918f8ee0a58dd6b062",
+      "nfc_hex": "61e38299f0918f8ee0a58dd6b062"
+    },
+    {
+      "line": 18927,
+      "source_hex": "61d6b0e0a58de38299f0918f8f62",
+      "nfd_hex": "61e38299e0a58df0918f8fd6b062",
+      "nfc_hex": "61e38299e0a58df0918f8fd6b062"
+    },
+    {
+      "line": 18928,
+      "source_hex": "61f0918f8fd6b0e0a58de3829962",
+      "nfd_hex": "61e38299f0918f8fe0a58dd6b062",
+      "nfc_hex": "61e38299f0918f8fe0a58dd6b062"
+    },
+    {
+      "line": 18929,
+      "source_hex": "61d6b0e0a58de38299f0918f9062",
+      "nfd_hex": "61e38299e0a58df0918f90d6b062",
+      "nfc_hex": "61e38299e0a58df0918f90d6b062"
+    },
+    {
+      "line": 18930,
+      "source_hex": "61f0918f90d6b0e0a58de3829962",
+      "nfd_hex": "61e38299f0918f90e0a58dd6b062",
+      "nfc_hex": "61e38299f0918f90e0a58dd6b062"
+    },
+    {
+      "line": 18985,
+      "source_hex": "61d6b0e0a58de38299f09684af62",
+      "nfd_hex": "61e38299e0a58df09684afd6b062",
+      "nfc_hex": "61e38299e0a58df09684afd6b062"
+    },
+    {
+      "line": 18986,
+      "source_hex": "61f09684afd6b0e0a58de3829962",
+      "nfd_hex": "61e38299f09684afe0a58dd6b062",
+      "nfc_hex": "61e38299f09684afe0a58dd6b062"
+    },
+    {
+      "line": 19017,
+      "source_hex": "61d69acc96e1b7baf09d84a762",
+      "nfd_hex": "61e1b7bacc96f09d84a7d69a62",
+      "nfc_hex": "61e1b7bacc96f09d84a7d69a62"
+    },
+    {
+      "line": 19018,
+      "source_hex": "61f09d84a7d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf09d84a7cc96d69a62",
+      "nfc_hex": "61e1b7baf09d84a7cc96d69a62"
+    },
+    {
+      "line": 19019,
+      "source_hex": "61d69acc96e1b7baf09d84a862",
+      "nfd_hex": "61e1b7bacc96f09d84a8d69a62",
+      "nfc_hex": "61e1b7bacc96f09d84a8d69a62"
+    },
+    {
+      "line": 19020,
+      "source_hex": "61f09d84a8d69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf09d84a8cc96d69a62",
+      "nfc_hex": "61e1b7baf09d84a8cc96d69a62"
+    },
+    {
+      "line": 19087,
+      "source_hex": "61e1b7bacc9be1b78ef09d899062",
+      "nfd_hex": "61e1b78ecc9bf09d8990e1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d8990e1b7ba62"
+    },
+    {
+      "line": 19088,
+      "source_hex": "61f09d8990e1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d8990cc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d8990cc9be1b7ba62"
+    },
+    {
+      "line": 19089,
+      "source_hex": "61e1b7bacc9be1b78ef09d899162",
+      "nfd_hex": "61e1b78ecc9bf09d8991e1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d8991e1b7ba62"
+    },
+    {
+      "line": 19090,
+      "source_hex": "61f09d8991e1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d8991cc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d8991cc9be1b7ba62"
+    },
+    {
+      "line": 19091,
+      "source_hex": "61e1b7bacc9be1b78ef09d899262",
+      "nfd_hex": "61e1b78ecc9bf09d8992e1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d8992e1b7ba62"
+    },
+    {
+      "line": 19092,
+      "source_hex": "61f09d8992e1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d8992cc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d8992cc9be1b7ba62"
+    },
+    {
+      "line": 19093,
+      "source_hex": "61f096bfb0ccb4f09d899b62",
+      "nfd_hex": "61ccb4f09d899bf096bfb062",
+      "nfc_hex": "61ccb4f09d899bf096bfb062"
+    },
+    {
+      "line": 19095,
+      "source_hex": "61f096bfb0ccb4f09d899c62",
+      "nfd_hex": "61ccb4f09d899cf096bfb062",
+      "nfc_hex": "61ccb4f09d899cf096bfb062"
+    },
+    {
+      "line": 19097,
+      "source_hex": "61e1b7bacc9be1b78ef09d899f62",
+      "nfd_hex": "61e1b78ecc9bf09d899fe1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d899fe1b7ba62"
+    },
+    {
+      "line": 19098,
+      "source_hex": "61f09d899fe1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d899fcc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d899fcc9be1b7ba62"
+    },
+    {
+      "line": 19099,
+      "source_hex": "61e1b7bacc9be1b78ef09d8a8062",
+      "nfd_hex": "61e1b78ecc9bf09d8a80e1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d8a80e1b7ba62"
+    },
+    {
+      "line": 19100,
+      "source_hex": "61f09d8a80e1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d8a80cc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d8a80cc9be1b7ba62"
+    },
+    {
+      "line": 19101,
+      "source_hex": "61e1b7bacc9be1b78ef09d8a8162",
+      "nfd_hex": "61e1b78ecc9bf09d8a81e1b7ba62",
+      "nfc_hex": "61e1b78ecc9bf09d8a81e1b7ba62"
+    },
+    {
+      "line": 19102,
+      "source_hex": "61f09d8a81e1b7bacc9be1b78e62",
+      "nfd_hex": "61e1b78ef09d8a81cc9be1b7ba62",
+      "nfc_hex": "61e1b78ef09d8a81cc9be1b7ba62"
+    },
+    {
+      "line": 19213,
+      "source_hex": "61cc95cc80d6aef09e97ae62",
+      "nfd_hex": "61d6aecc80f09e97aecc9562",
+      "nfc_hex": "c3a0d6aef09e97aecc9562"
+    },
+    {
+      "line": 19214,
+      "source_hex": "61f09e97aecc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e97aecc80cc9562",
+      "nfc_hex": "61d6aef09e97aecc80cc9562"
+    },
+    {
+      "line": 19215,
+      "source_hex": "61d69acc96e1b7baf09e97af62",
+      "nfd_hex": "61e1b7bacc96f09e97afd69a62",
+      "nfc_hex": "61e1b7bacc96f09e97afd69a62"
+    },
+    {
+      "line": 19216,
+      "source_hex": "61f09e97afd69acc96e1b7ba62",
+      "nfd_hex": "61e1b7baf09e97afcc96d69a62",
+      "nfc_hex": "61e1b7baf09e97afcc96d69a62"
+    },
+    {
+      "line": 19217,
+      "source_hex": "61cc95cc80d6aef09e9ba362",
+      "nfd_hex": "61d6aecc80f09e9ba3cc9562",
+      "nfc_hex": "c3a0d6aef09e9ba3cc9562"
+    },
+    {
+      "line": 19218,
+      "source_hex": "61f09e9ba3cc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e9ba3cc80cc9562",
+      "nfc_hex": "61d6aef09e9ba3cc80cc9562"
+    },
+    {
+      "line": 19219,
+      "source_hex": "61cc95cc80d6aef09e9ba662",
+      "nfd_hex": "61d6aecc80f09e9ba6cc9562",
+      "nfc_hex": "c3a0d6aef09e9ba6cc9562"
+    },
+    {
+      "line": 19220,
+      "source_hex": "61f09e9ba6cc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e9ba6cc80cc9562",
+      "nfc_hex": "61d6aef09e9ba6cc80cc9562"
+    },
+    {
+      "line": 19221,
+      "source_hex": "61cc95cc80d6aef09e9bae62",
+      "nfd_hex": "61d6aecc80f09e9baecc9562",
+      "nfc_hex": "c3a0d6aef09e9baecc9562"
+    },
+    {
+      "line": 19222,
+      "source_hex": "61f09e9baecc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e9baecc80cc9562",
+      "nfc_hex": "61d6aef09e9baecc80cc9562"
+    },
+    {
+      "line": 19223,
+      "source_hex": "61cc95cc80d6aef09e9baf62",
+      "nfd_hex": "61d6aecc80f09e9bafcc9562",
+      "nfc_hex": "c3a0d6aef09e9bafcc9562"
+    },
+    {
+      "line": 19224,
+      "source_hex": "61f09e9bafcc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e9bafcc80cc9562",
+      "nfc_hex": "61d6aef09e9bafcc80cc9562"
+    },
+    {
+      "line": 19225,
+      "source_hex": "61cc95cc80d6aef09e9bb562",
+      "nfd_hex": "61d6aecc80f09e9bb5cc9562",
+      "nfc_hex": "c3a0d6aef09e9bb5cc9562"
+    },
+    {
+      "line": 19226,
+      "source_hex": "61f09e9bb5cc95cc80d6ae62",
+      "nfd_hex": "61d6aef09e9bb5cc80cc9562",
+      "nfc_hex": "61d6aef09e9bb5cc80cc9562"
+    },
+    {
+      "line": 20173,
+      "source_hex": "f096849ef09684a3",
+      "nfd_hex": "f096849ef096849ef096849f",
+      "nfc_hex": "f09684a6"
+    },
+    {
+      "line": 20174,
+      "source_hex": "f09684a1f096849f",
+      "nfd_hex": "f096849ef096849ef096849f",
+      "nfc_hex": "f09684a6"
+    },
+    {
+      "line": 20175,
+      "source_hex": "f096849ef09684a4",
+      "nfd_hex": "f096849ef09684a9f096849f",
+      "nfc_hex": "f09684a7"
+    },
+    {
+      "line": 20176,
+      "source_hex": "f09684a2f096849f",
+      "nfd_hex": "f096849ef09684a9f096849f",
+      "nfc_hex": "f09684a7"
+    },
+    {
+      "line": 20177,
+      "source_hex": "f096849ef09684a5",
+      "nfd_hex": "f096849ef096849ef09684a0",
+      "nfc_hex": "f09684a8"
+    },
+    {
+      "line": 20178,
+      "source_hex": "f09684a1f09684a0",
+      "nfd_hex": "f096849ef096849ef09684a0",
+      "nfc_hex": "f09684a8"
+    },
+    {
+      "line": 20179,
+      "source_hex": "f096b5a3f096b5a8",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aa"
+    },
+    {
+      "line": 20180,
+      "source_hex": "f096b5a9f096b5a7",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aa"
+    },
+    {
+      "line": 20193,
+      "source_hex": "f0918e8bf0918f87",
+      "nfd_hex": "f0918e8bf0918f82f0918eb8",
+      "nfc_hex": "f0918e8ef0918eb8"
+    },
+    {
+      "line": 20194,
+      "source_hex": "f0918f82f0918f87",
+      "nfd_hex": "f0918f82f0918f82f0918eb8",
+      "nfc_hex": "f0918f85f0918eb8"
+    },
+    {
+      "line": 20195,
+      "source_hex": "f0918e8bf0918f85",
+      "nfd_hex": "f0918e8bf0918f82f0918f82",
+      "nfc_hex": "f0918e8ef0918f82"
+    },
+    {
+      "line": 20196,
+      "source_hex": "f0918e8bf0918f85f0918f82",
+      "nfd_hex": "f0918e8bf0918f82f0918f82f0918f82",
+      "nfc_hex": "f0918e8ef0918f85"
+    },
+    {
+      "line": 20197,
+      "source_hex": "f0918e8bf0918f85f0918eb8",
+      "nfd_hex": "f0918e8bf0918f82f0918f82f0918eb8",
+      "nfc_hex": "f0918e8ef0918f87"
+    },
+    {
+      "line": 20198,
+      "source_hex": "f0918e8bf0918f85f0918f89",
+      "nfd_hex": "f0918e8bf0918f82f0918f82f0918f89",
+      "nfc_hex": "f0918e8ef0918f88"
+    },
+    {
+      "line": 20199,
+      "source_hex": "f0918f82f0918f85",
+      "nfd_hex": "f0918f82f0918f82f0918f82",
+      "nfc_hex": "f0918f85f0918f82"
+    },
+    {
+      "line": 20200,
+      "source_hex": "f0918f82f0918f85f0918f82",
+      "nfd_hex": "f0918f82f0918f82f0918f82f0918f82",
+      "nfc_hex": "f0918f85f0918f85"
+    },
+    {
+      "line": 20201,
+      "source_hex": "f0918f82f0918f85f0918eb8",
+      "nfd_hex": "f0918f82f0918f82f0918f82f0918eb8",
+      "nfc_hex": "f0918f85f0918f87"
+    },
+    {
+      "line": 20202,
+      "source_hex": "f0918f82f0918f85f0918f89",
+      "nfd_hex": "f0918f82f0918f82f0918f82f0918f89",
+      "nfc_hex": "f0918f85f0918f88"
+    },
+    {
+      "line": 20203,
+      "source_hex": "f0918e8bf0918f88",
+      "nfd_hex": "f0918e8bf0918f82f0918f89",
+      "nfc_hex": "f0918e8ef0918f89"
+    },
+    {
+      "line": 20204,
+      "source_hex": "f0918f82f0918f88",
+      "nfd_hex": "f0918f82f0918f82f0918f89",
+      "nfc_hex": "f0918f85f0918f89"
+    },
+    {
+      "line": 20205,
+      "source_hex": "f09684a1f096849ef096849f",
+      "nfd_hex": "f096849ef096849ef096849ef096849f",
+      "nfc_hex": "f09684a1f09684a3"
+    },
+    {
+      "line": 20206,
+      "source_hex": "f09684a1f09684a9f096849f",
+      "nfd_hex": "f096849ef096849ef09684a9f096849f",
+      "nfc_hex": "f09684a1f09684a4"
+    },
+    {
+      "line": 20207,
+      "source_hex": "f09684a1f096849ef09684a0",
+      "nfd_hex": "f096849ef096849ef096849ef09684a0",
+      "nfc_hex": "f09684a1f09684a5"
+    },
+    {
+      "line": 20208,
+      "source_hex": "f096849ef09684a1",
+      "nfd_hex": "f096849ef096849ef096849e",
+      "nfc_hex": "f09684a1f096849e"
+    },
+    {
+      "line": 20209,
+      "source_hex": "f096849ef09684a1f096849e",
+      "nfd_hex": "f096849ef096849ef096849ef096849e",
+      "nfc_hex": "f09684a1f09684a1"
+    },
+    {
+      "line": 20210,
+      "source_hex": "f096849ef09684a1f09684a9",
+      "nfd_hex": "f096849ef096849ef096849ef09684a9",
+      "nfc_hex": "f09684a1f09684a2"
+    },
+    {
+      "line": 20211,
+      "source_hex": "f096849ef09684a6",
+      "nfd_hex": "f096849ef096849ef096849ef096849f",
+      "nfc_hex": "f09684a1f09684a3"
+    },
+    {
+      "line": 20212,
+      "source_hex": "f096849ef09684a1f096849f",
+      "nfd_hex": "f096849ef096849ef096849ef096849f",
+      "nfc_hex": "f09684a1f09684a3"
+    },
+    {
+      "line": 20213,
+      "source_hex": "f096849ef09684a8",
+      "nfd_hex": "f096849ef096849ef096849ef09684a0",
+      "nfc_hex": "f09684a1f09684a5"
+    },
+    {
+      "line": 20214,
+      "source_hex": "f096849ef09684a1f09684a0",
+      "nfd_hex": "f096849ef096849ef096849ef09684a0",
+      "nfc_hex": "f09684a1f09684a5"
+    },
+    {
+      "line": 20215,
+      "source_hex": "f096849ef09684a1f09684a3",
+      "nfd_hex": "f096849ef096849ef096849ef096849ef096849f",
+      "nfc_hex": "f09684a1f09684a6"
+    },
+    {
+      "line": 20216,
+      "source_hex": "f096849ef09684a1f096849ef096849f",
+      "nfd_hex": "f096849ef096849ef096849ef096849ef096849f",
+      "nfc_hex": "f09684a1f09684a6"
+    },
+    {
+      "line": 20217,
+      "source_hex": "f096849ef09684a1f09684a4",
+      "nfd_hex": "f096849ef096849ef096849ef09684a9f096849f",
+      "nfc_hex": "f09684a1f09684a7"
+    },
+    {
+      "line": 20218,
+      "source_hex": "f096849ef09684a1f09684a9f096849f",
+      "nfd_hex": "f096849ef096849ef096849ef09684a9f096849f",
+      "nfc_hex": "f09684a1f09684a7"
+    },
+    {
+      "line": 20219,
+      "source_hex": "f096849ef09684a1f09684a5",
+      "nfd_hex": "f096849ef096849ef096849ef096849ef09684a0",
+      "nfc_hex": "f09684a1f09684a8"
+    },
+    {
+      "line": 20220,
+      "source_hex": "f096849ef09684a1f096849ef09684a0",
+      "nfd_hex": "f096849ef096849ef096849ef096849ef09684a0",
+      "nfc_hex": "f09684a1f09684a8"
+    },
+    {
+      "line": 20221,
+      "source_hex": "f096849ef09684a7",
+      "nfd_hex": "f096849ef096849ef09684a9f096849f",
+      "nfc_hex": "f09684a1f09684a4"
+    },
+    {
+      "line": 20222,
+      "source_hex": "f096849ef09684a2f096849f",
+      "nfd_hex": "f096849ef096849ef09684a9f096849f",
+      "nfc_hex": "f09684a1f09684a4"
+    },
+    {
+      "line": 20223,
+      "source_hex": "f096849ef09684a2",
+      "nfd_hex": "f096849ef096849ef09684a9",
+      "nfc_hex": "f09684a1f09684a9"
+    },
+    {
+      "line": 20224,
+      "source_hex": "f096b5a7f096b5a8",
+      "nfd_hex": "f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5a8f096b5a7"
+    },
+    {
+      "line": 20225,
+      "source_hex": "f096b5a7f096b5a8f096b5a7",
+      "nfd_hex": "f096b5a7f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5a8f096b5a8"
+    },
+    {
+      "line": 20226,
+      "source_hex": "f096b5a3f096b5a8f096b5a7",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aaf096b5a7"
+    },
+    {
+      "line": 20227,
+      "source_hex": "f096b5a9f096b5a8",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aaf096b5a7"
+    },
+    {
+      "line": 20228,
+      "source_hex": "f096b5a3f096b5a7f096b5a8",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aaf096b5a7"
+    },
+    {
+      "line": 20229,
+      "source_hex": "f096b5a9f096b5a8f096b5a7",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aaf096b5a8"
+    },
+    {
+      "line": 20230,
+      "source_hex": "f096b5a3f096b5a7f096b5a8f096b5a7",
+      "nfd_hex": "f096b5a3f096b5a7f096b5a7f096b5a7f096b5a7",
+      "nfc_hex": "f096b5aaf096b5a8"
+    }
+  ]
+}

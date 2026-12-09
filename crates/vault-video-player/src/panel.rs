@@ -1,0 +1,12 @@
+pub(crate) const PANEL_HEIGHT: f64 = 82.0;
+pub(crate) const PANEL_BOTTOM_GAP: f64 = 14.0;
+pub(crate) const PANEL_SIDE_MARGIN: f64 = 16.0;
+pub(crate) const SPEED_MENU_EXTRA: f64 = 206.0;
+#[cfg_attr(not(feature = "nsh-controls"), allow(dead_code))]
+pub(crate) const SPEED_MENU_WIDTH: f64 = 118.0;
+#[cfg_attr(not(feature = "nsh-controls"), allow(dead_code))]
+pub(crate) const SPEED_MENU_HEIGHT: f64 = 197.0;
+#[cfg_attr(not(feature = "nsh-controls"), allow(dead_code))]
+pub(crate) const SPEED_MENU_RIGHT: f64 = 132.0;
+#[cfg_attr(not(feature = "nsh-controls"), allow(dead_code))]
+pub(crate) const SPEED_MENU_BOTTOM: f64 = 88.0;

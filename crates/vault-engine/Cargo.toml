@@ -1,0 +1,21 @@
+[package]
+name = "vault-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-security.workspace = true
+vault-crypto.workspace = true
+vault-format.workspace = true
+vault-io.workspace = true
+secrecy.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+vault-testkit.workspace = true
+
+[lints]
+workspace = true

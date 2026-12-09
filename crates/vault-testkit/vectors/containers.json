@@ -1,0 +1,139 @@
+{
+  "generator": {
+    "python_argon2_cffi": "25.1.0",
+    "python_cryptography": "50.0.2",
+    "node_noble_ciphers": "2.4.0"
+  },
+  "format_version": 1,
+  "chunk_size": 4194304,
+  "cases": [
+    {
+      "name": "empty",
+      "password": "Empty🔐",
+      "filename": "empty.bin",
+      "plaintext_size": 0,
+      "plaintext_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "container_sha256": "36d66e063273b18be8073f0d3f038aa67f53a316922175a5c8b7af490739ac6b",
+      "header_length": 249,
+      "header_digest_hex": "64e25f7d786fed8ad1221d72cb088215e79db05799629e23de437e7e217746a5",
+      "chunk_count": 0,
+      "chunk_ciphertext_lengths": [],
+      "file": "empty.pvault"
+    },
+    {
+      "name": "small",
+      "password": "Small🔐",
+      "filename": "秘密🔐.txt",
+      "plaintext_size": 1024,
+      "plaintext_sha256": "4102ff64f28428c2f4fb3ac8e1018e7f5c8a13f5a8cdd041965ae903311f3319",
+      "container_sha256": "d196fff28030659bb76cc9ade0e0c455709d7420de97f2738c522dc6171dae71",
+      "header_length": 254,
+      "header_digest_hex": "f6fc41f16a77f2b76eecb2917628b89296c56ab11d242ed06cfea87b6fe02dff",
+      "chunk_count": 1,
+      "chunk_ciphertext_lengths": [
+        1040
+      ],
+      "file": "small.pvault"
+    },
+    {
+      "name": "small_b",
+      "password": "SmallB🔐",
+      "filename": "others🔐.txt",
+      "plaintext_size": 1024,
+      "plaintext_sha256": "4102ff64f28428c2f4fb3ac8e1018e7f5c8a13f5a8cdd041965ae903311f3319",
+      "container_sha256": "e336681ed05e93519913b78b1692c369b9e41d8aa7ff6fdeeaaf44d309620a9f",
+      "header_length": 254,
+      "header_digest_hex": "f8eadb1449a04e4c0ea78448cb14f96742f0f8407740b9bf63e04058cfa07dba",
+      "chunk_count": 1,
+      "chunk_ciphertext_lengths": [
+        1040
+      ],
+      "file": "small_b.pvault"
+    },
+    {
+      "name": "multi",
+      "password": "Multi🔐",
+      "filename": "movie.bin",
+      "plaintext_size": 8388731,
+      "plaintext_sha256": "3e0b61bbd40d783fadf991ca959e049f583de983796d78b53725426812e10452",
+      "container_sha256": "95533106dcc095eb5499be13f08902f91bfc5a0ee9624742c6071093b3da839c",
+      "header_length": 249,
+      "header_digest_hex": "3bc532575cf8609f6f766d54ab45f4378a8dc0fe59a2237d13b227ec585fdb8e",
+      "chunk_count": 3,
+      "chunk_ciphertext_lengths": [
+        4194320,
+        4194320,
+        139
+      ],
+      "file": "multi.pvault"
+    }
+  ],
+  "negative_cases": [
+    {
+      "name": "header_magic_bit",
+      "source": "small",
+      "expected_error": "authentication_or_structure_failure",
+      "sha256": "17b4d9356b17e06ea706bd287e2eb0eddf6053c2127add01cab748fe758a018a"
+    },
+    {
+      "name": "wrapped_dek_bit",
+      "source": "small",
+      "expected_error": "authentication_or_structure_failure",
+      "sha256": "19c3c93017472abb4f5dd0d335dafe9bb325abc93cbc8f1a45f0842a8598e846"
+    },
+    {
+      "name": "metadata_bit",
+      "source": "small",
+      "expected_error": "authentication_or_structure_failure",
+      "sha256": "fb9b85c56350e367d6e9912267778503c67a6987987e4352e820f1e232e60101"
+    },
+    {
+      "name": "chunk_bit",
+      "source": "small",
+      "expected_error": "authentication_or_structure_failure",
+      "sha256": "2fc86121e4d8cc48881b2c807f88f240e0c2cbfeda9998b9d10f0e4f1576616c"
+    },
+    {
+      "name": "footer_mac_bit",
+      "source": "small",
+      "expected_error": "authentication_or_structure_failure",
+      "sha256": "55c45e968e2e7ee610952d384d1ef90e93744f9f2b6588c0d51b266a5091e978"
+    },
+    {
+      "name": "truncated_footer",
+      "source": "small",
+      "expected_error": "malformed_container",
+      "sha256": "d4bbded2331a339b95a6b2b905057777df84207f8246df3ee860ca630c2908b5"
+    },
+    {
+      "name": "appended_byte",
+      "source": "small",
+      "expected_error": "malformed_container",
+      "sha256": "18a6697caf88e4ce1757d63fcb5b55414ffd553468b50667e2c68d0e1a7a8e9c"
+    },
+    {
+      "name": "reordered_chunks",
+      "source": "multi",
+      "expected_error": "authentication_failure",
+      "sha256": "9a84f909065efbf8bfd38bd2e510d6aaa89a0784a7b4e74a5ffc288560f2b22e"
+    },
+    {
+      "name": "duplicated_chunk",
+      "source": "multi",
+      "expected_error": "authentication_failure",
+      "sha256": "4e916d49a91f9fbdd751ac287ec697d918f60b9df00a872de07259b6a707300a"
+    },
+    {
+      "name": "missing_chunk",
+      "source": "multi",
+      "expected_error": "malformed_container",
+      "sha256": "905273425ee46779e354a63b5cdb66378045d12bb24a8c86ba88c0c7c419134d"
+    },
+    {
+      "name": "cross_file_chunk",
+      "source": "small",
+      "expected_error": "authentication_failure",
+      "sha256": "ddece3284f2b3500ed9b43a02497fde755cfd2a91b1dacb8ebfeb308ca38381b"
+    }
+  ]
+}

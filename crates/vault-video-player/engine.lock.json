@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "package_url": "https://github.com/ShiXiongZhiDao/PrivateVault/releases/download/media-engine-v1.0.0/vault-media-engine-1.0.0.pvcomponent",
+  "package_size": 48728689,
+  "package_sha256": "9803ab9ce20b57a1fc45e681ab1d5d07abef89628b6e71acb86f4549f991ae47",
+  "entry": "payload/libmpv-2.dll",
+  "entry_size": 121789952,
+  "entry_sha256": "88504ee5560942a955405e99dfb5971368e4cf851321f36565bf2a667271db1b",
+  "mpv_api": {
+    "major": 2,
+    "min_minor": 6
+  },
+  "libmpv_version": "0.42.0-38-gbcde6b93c",
+  "ffmpeg_version": "N-128766-gcd4e96eb3",
+  "build_id": "20261111-bcde6b93cc",
+  "source_url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261111/mpv-dev-x86_64-20261111-git-bcde6b93cc.7z",
+  "mpv_source_url": "https://github.com/mpv-player/mpv/archive/bcde6b93c.tar.gz",
+  "ffmpeg_source_url": "https://github.com/FFmpeg/FFmpeg/archive/cd4e96eb3.tar.gz",
+  "build_source_url": "https://github.com/shinchiro/mpv-winbuild-cmake",
+  "upstream_size": 31776374,
+  "upstream_sha256": "273c079b11ea5575822f972756f4c9a71149a5c10130353abeb8586738938452"
+}

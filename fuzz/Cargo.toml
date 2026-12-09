@@ -1,0 +1,44 @@
+[package]
+name = "private-vault-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[workspace]
+resolver = "2"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "=0.4.9"
+vault-format = { path = "../crates/vault-format" }
+vault-manager-format = { path = "../crates/vault-manager-format" }
+
+[[bin]]
+name = "parse_header"
+path = "fuzz_targets/parse_header.rs"
+
+[[bin]]
+name = "inspect_container"
+path = "fuzz_targets/inspect_container.rs"
+
+[[bin]]
+name = "parse_metadata"
+path = "fuzz_targets/parse_metadata.rs"
+
+[[bin]]
+name = "parse_footer"
+path = "fuzz_targets/parse_footer.rs"
+
+[[bin]]
+name = "checked_lengths"
+path = "fuzz_targets/checked_lengths.rs"
+
+[[bin]]
+name = "parse_manager_format"
+path = "fuzz_targets/parse_manager_format.rs"
+
+# Keep this lockfile and target directory separate from the application workspace.
+# cargo fuzz run --manifest-path fuzz/Cargo.toml <target> -- -max_total_time=90

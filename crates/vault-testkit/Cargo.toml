@@ -1,0 +1,20 @@
+[package]
+name = "vault-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+vault-crypto = { workspace = true, features = ["testkit"] }
+
+[dev-dependencies]
+hex = "=0.4.3"
+serde_json = "1"
+secrecy.workspace = true
+vault-security.workspace = true
+
+[lints]
+workspace = true

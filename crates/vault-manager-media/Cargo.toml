@@ -1,0 +1,28 @@
+[package]
+name = "vault-manager-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-manager-format.workspace = true
+vault-manager-store.workspace = true
+vault-crypto.workspace = true
+vault-security.workspace = true
+secrecy.workspace = true
+zeroize.workspace = true
+encoding_rs.workspace = true
+image.workspace = true
+http.workspace = true
+percent-encoding.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+ammonia.workspace = true
+
+[dev-dependencies]
+vault-manager-testkit.workspace = true
+
+[lints]
+workspace = true

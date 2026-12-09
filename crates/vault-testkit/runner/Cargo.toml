@@ -1,0 +1,18 @@
+[package]
+name = "vault-mutation-runner"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+vault-format = { path = "../../vault-format" }
+vault-manager-format = { path = "../../vault-manager-format" }
+vault-security = { path = "../../vault-security" }
+
+# This nested workspace has its own lockfile so the application's root lockfile
+# remains untouched. Run from the repository root:
+# cargo run --manifest-path crates/vault-testkit/runner/Cargo.toml --example mutation_runner

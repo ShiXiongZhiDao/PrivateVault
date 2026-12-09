@@ -1,0 +1,20 @@
+[package]
+name = "vault-manager-backup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+secrecy.workspace = true
+sha2.workspace = true
+vault-crypto.workspace = true
+vault-manager-format.workspace = true
+vault-manager-store.workspace = true
+vault-io.workspace = true
+vault-security.workspace = true
+windows-sys.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,37 @@
+# Build outputs
+**/target/
+release/
+apps/desktop/src-tauri/resources/
+apps/desktop/src-tauri/.cache/
+*.pvault
+!crates/vault-testkit/vectors/*.pvault
+*.pvmvault/
+prototypes/media-poc/runtime/
+prototypes/media-poc/*.7z
+prototypes/media-poc/evidence/
+prototypes/media-poc/samples/large-4k.mp4
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

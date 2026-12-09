@@ -1,0 +1,22 @@
+[package]
+name = "vault-manager-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-manager-format.workspace = true
+vault-io.workspace = true
+vault-security.workspace = true
+vault-crypto.workspace = true
+vault-manager-testkit.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_IO"] }
+
+[dev-dependencies]
+vault-crypto.workspace = true
+vault-manager-testkit.workspace = true
+
+[lints]
+workspace = true

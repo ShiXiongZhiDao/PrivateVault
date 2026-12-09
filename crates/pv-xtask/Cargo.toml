@@ -1,0 +1,21 @@
+[package]
+name = "pv-xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+vault-components = { path = "../vault-components" }
+base64 = "0.22"
+blake2 = "0.10"
+ed25519-dalek = "3"
+semver = { version = "1", features = ["serde"] }
+serde_json = "1"
+sha2 = "0.11"
+zip = { version = "=9.0.5", default-features = false, features = ["deflate"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "vault-manager-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-manager-engine.workspace = true
+vault-manager-media.workspace = true
+vault-manager-backup.workspace = true
+vault-security.workspace = true
+vault-io.workspace = true
+
+[lints]
+workspace = true

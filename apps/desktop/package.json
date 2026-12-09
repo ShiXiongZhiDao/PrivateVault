@@ -1,0 +1,42 @@
+{
+  "name": "privatevault",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:skip-ts": "vite build",
+    "test": "vitest run",
+    "verify:manager-layout": "node scripts/verify-manager-layout.mjs",
+    "verify:manager-picker-acl": "node scripts/verify-manager-picker-acl.mjs",
+    "verify:manager-picker-production": "node scripts/verify-manager-picker-production.mjs",
+    "verify:manager-import-media": "node scripts/verify-manager-import-media.mjs",
+    "test:manager-media-safety": "node --test scripts/verify-manager-media-safety.test.mjs",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.80.0",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "epubjs": "0.3.93",
+    "gsap": "^3.15.1",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.4.23",
+    "vue-router": "^5.5.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.5"
+  }
+}

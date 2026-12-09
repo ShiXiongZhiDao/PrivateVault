@@ -1,0 +1,28 @@
+[package]
+name = "vault-manager-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vault-manager-format.workspace = true
+vault-manager-media.workspace = true
+vault-manager-store.workspace = true
+vault-crypto.workspace = true
+vault-engine.workspace = true
+vault-io.workspace = true
+vault-security.workspace = true
+secrecy.workspace = true
+sha2.workspace = true
+image.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+vault-crypto.workspace = true
+vault-manager-testkit.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

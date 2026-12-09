@@ -1,0 +1,29 @@
+/* 门皮（Door Skin）基础 token（ADR-0023）：全局非 scoped，供锁定态门页及阶段二全应用换肤复用。
+   注意：必须保持非 scoped（不要通过 <style scoped> 引入），否则 :root[data-skin] 会被加上
+   组件 scope 属性而无法匹配 <html>。
+   --pv-gold 系属门页场景变量，定义于 styles.css 的 .pv-door-page 皮肤块（ADR-0023 决策 8），不在此处；
+   skin-00 简洁初版例外：其 --pv-gold 系直接映射主题令牌（跟随暗/亮），见下方。 */
+:root[data-skin="skin-00"] {
+  --pv-skin-bg: var(--bg);
+  --pv-skin-surface: var(--panel-solid);
+  --pv-skin-ink: var(--text);
+  --pv-skin-accent: var(--accent);
+}
+:root[data-skin="skin-01"] {
+  --pv-skin-bg: #0a0a0c;
+  --pv-skin-surface: #1c180e;
+  --pv-skin-ink: #f4efdf;
+  --pv-skin-accent: #d4af37;
+}
+:root[data-skin="skin-02"] {
+  --pv-skin-bg: #17110a;
+  --pv-skin-surface: #241a08;
+  --pv-skin-ink: #f7eed2;
+  --pv-skin-accent: #e9b83c;
+}
+:root[data-skin="skin-03"] {
+  --pv-skin-bg: #0c0a08;
+  --pv-skin-surface: #1c1609;
+  --pv-skin-ink: #f4efdf;
+  --pv-skin-accent: #d4af37;
+}

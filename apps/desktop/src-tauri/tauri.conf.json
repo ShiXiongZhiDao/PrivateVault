@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Private Vault",
+  "version": "2.1.0",
+  "identifier": "com.shixiongzhidao.privatevault",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Private Vault",
+        "width": 1000,
+        "height": 700,
+        "minWidth": 880,
+        "minHeight": 600,
+        "dragDropEnabled": true,
+        "decorations": false,
+        "shadow": false,
+        "backgroundColor": "#22252b"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' data: blob: asset: https://asset.localhost http://vault-media.localhost https://raw.githubusercontent.com https://gitee.com; font-src 'self' data: blob:; media-src http://vault-media.localhost; connect-src 'self' ipc: http://ipc.localhost http://vault-media.localhost; worker-src 'self'; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "nsis"
+    ],
+    "resources": [
+      "resources/engine/libmpv-2.dll",
+      "resources/engine/licenses/*",
+      "resources/engine/engine.json",
+      "resources/engine/SOURCE.txt",
+      "resources/engine/HEVC_NOTICE.txt"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "pvault"
+        ],
+        "name": "Private Vault Container",
+        "description": "Private Vault encrypted container",
+        "role": "Editor",
+        "mimeType": "application/x-private-vault-pvault"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "SimpChinese"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://gitee.com/ShiXiongZhiDao/PrivateVault/raw/release/latest.json",
+        "https://github.com/ShiXiongZhiDao/PrivateVault/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVBN0FBRDI3M0E2RkM3N0UKUldSK3gyODZKNjE2V3VlRUFBMXlWV0lDRjdQMmkvTXByS2dRYk5qNEdJSHdQa0FCYlZrb1pUbjcK"
+    }
+  }
+}

@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+/* Design tokens adapted from Sigma File Manager (GPL-3.0-or-later,
+   Copyright © 2021-present Aleksey Hoffman), https://github.com/aleksey-hoffman/sigma-file-manager
+   Reused under GPL-3.0; see docs/adr/0014-sigma-file-manager-ui-reference.md */
+:root {
+  --font-sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --font-serif: var(--font-sans);
+
+  /* light theme — sigma ui */
+  --bg: hsl(0 0% 100%);
+  --bg-2: hsl(220 13% 93%);
+  --bg-3: hsl(220 14% 98%);
+  --titlebar: hsl(220 14% 96%);
+  --panel: hsl(0 0% 100% / 80%);
+  --panel-solid: hsl(0 0% 100%);
+  --panel-2: hsl(220 14.3% 95.9%);
+  --popover: hsl(0 0% 100% / 88%);
+  --menu-popover: hsl(0 0% 100%);
+  --menu-hover: hsl(220 14.3% 95.9% / 50%);
+  --text: hsl(224 71.4% 4.1%);
+  --text-muted: hsl(220 8.9% 46.1%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(220 14% 96%);
+  --icon: hsl(220 9% 38%);
+  --accent: hsl(220.9 39.3% 11%);
+  --accent-strong: hsl(220.9 39.3% 11%);
+  --accent-fg: hsl(210 20% 98%);
+  --ring: hsl(220 13% 45%);
+  --success: hsl(174 100% 27%);
+  --danger: hsl(0 84.2% 60.2%);
+  --warning: hsl(38 70% 50%);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 2%), 0 2px 4px -1px rgb(0 0 0 / 2%), 0 12px 24px rgb(0 0 0 / 5%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 7%), 0 20px 40px rgb(0 0 0 / 30%);
+
+  /* sigma geometry */
+  --rail-width: 42px;
+  --titlebar-height: 48px;
+  --toolbar-height: 42px;
+  --info-panel-width: 280px;
+  --quick-panel-width: 260px;
+  --tab-height: 32px;
+  --row-height: 42px;
+  --grid-dir-height: 52px;
+  --grid-entry-height: 120px;
+  --radius: 0.5rem;
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xs: min(calc(var(--radius) / 2.5), 6px);
+  --glass-blur: 32px;
+
+  /* Sigma infusion: default wallpaper blurred over the whole UI.
+   Wallpaper: "Exile by Aleksey Hoffman", from Sigma File Manager (GPL-3.0-or-later). */
+  --infusion-opacity: .2;
+  --infusion-blur: 64px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+
+  /* legacy vault-door aliases: kept until every surface is rewritten */
+  --surface: var(--panel);
+  --surface-2: var(--panel-2);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --navy: var(--bg-3);
+  --navy-2: var(--bg-2);
+  --gold: var(--accent);
+  --gold-strong: var(--accent-strong);
+  --gold-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --focus: var(--ring);
+  --cta-bg: var(--accent);
+  --cta-fg: var(--accent-fg);
+  --cta-border: transparent;
+  --cta-shadow: var(--shadow-md);
+  --overlay: rgb(0 0 0 / 45%);
+  --deco-ring: transparent;
+  --deco-fan: transparent;
+  --deco-outer: transparent;
+  --card-shadow: var(--shadow-md);
+  --card-glow: none;
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+:root[data-theme="dark"] {
+  --bg: hsl(225 10% 16%);
+  --bg-2: hsl(225 10% 16%);
+  --bg-3: hsl(225 12% 13%);
+  --titlebar: hsl(220 11% 19%);
+  --panel: hsl(225 10% 16% / 80%);
+  --panel-solid: hsl(225 10% 16%);
+  --panel-2: hsl(225 10% 20%);
+  --popover: hsl(225 10% 16% / 92%);
+  --menu-popover: hsl(225 10% 16% / 60%);
+  --menu-hover: hsl(222 10% 18% / 50%);
+  --text: hsl(0 0% 75%);
+  --text-muted: hsl(0 0% 62%);
+  --border: hsl(225 10% 20%);
+  --input: hsl(225 10% 16% / 50%);
+  --icon: hsl(0 0% 62%);
+  --accent: hsl(198 19% 38%);
+  --accent-strong: hsl(198 22% 52%);
+  --accent-fg: hsl(220.9 39.3% 11%);
+  --ring: hsl(216 12.2% 83.9%);
+  --success: hsl(174 100% 27%);
+  --danger: hsl(0 62.8% 50%);
+  --warning: hsl(43 70% 56%);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 2%), 0 2px 4px -1px rgb(0 0 0 / 2%), 0 12px 24px rgb(0 0 0 / 5%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 7%), 0 20px 40px rgb(0 0 0 / 30%);
+  --infusion-opacity: .3;
+}
+
+/* ADR-0024：三稿皮肤全应用覆盖（token 定义层；门页场景变量在 .pv-door-page 内层覆盖，内层优先不受影响）。
+   skin-00 简洁初版不覆盖（--gold 系保持 var(--accent) 映射，跟随主题）。 */
+:root[data-skin="skin-01"],
+:root[data-skin="skin-03"] {
+  --gold: #d4af37;
+  --gold-strong: #8a6d1f;
+  --gold-soft: color-mix(in srgb, var(--gold) 14%, transparent);
+  --cta-bg: var(--gold);
+  --cta-fg: #241a05; /* 深字金底：暗色主题下白字对比度仅 1.6:1，深字约 8:1 */
+  --cta-border: color-mix(in srgb, var(--gold) 45%, #000);
+  /* v5 尊享感：CTA 阴影带金色 tint */
+  --cta-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 18%, rgb(0 0 0 / 30%));
+}
+:root[data-skin="skin-02"] {
+  --gold: #e9b83c;
+  --gold-strong: #b8860b;
+  --gold-soft: color-mix(in srgb, var(--gold) 14%, transparent);
+  --cta-bg: var(--gold);
+  --cta-fg: #241a05;
+  --cta-border: color-mix(in srgb, var(--gold) 45%, #000);
+  /* v5 尊享感：CTA 阴影带金色 tint */
+  --cta-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 18%, rgb(0 0 0 / 30%));
+}
+/* 浅色主题 + 三稿：金色文字/图标/CTA 降级深金，保证白底对比度 >= 4.5:1 */
+:root[data-skin="skin-01"][data-theme="light"],
+:root[data-skin="skin-03"][data-theme="light"] {
+  --gold: #8a6d1f;
+  --gold-strong: #6d5312;
+  --gold-soft: color-mix(in srgb, var(--gold) 12%, transparent);
+  --cta-bg: var(--gold);
+  --cta-fg: #fdf8ea; /* 深金底近白字，约 4.6:1 */
+  --cta-border: color-mix(in srgb, var(--gold) 45%, #000);
+  --cta-shadow: 0 6px 14px rgb(0 0 0 / 18%);
+}
+:root[data-skin="skin-02"][data-theme="light"] {
+  --gold: #b8860b;
+  --gold-strong: #8a6410;
+  --gold-soft: color-mix(in srgb, var(--gold) 12%, transparent);
+  --cta-bg: var(--gold);
+  --cta-fg: #fdf8ea;
+  --cta-border: color-mix(in srgb, var(--gold) 45%, #000);
+  --cta-shadow: 0 6px 14px rgb(0 0 0 / 18%);
+}
+
+/* ADR-0024 v4：三稿暗色下基底整体金棕化——页面背景/侧边栏/面板/边框全部随皮肤（skin-00 与浅色主题不覆盖基底）。
+   全应用组件均直接引用 :root 基底 token（--bg/--panel/--border 系），覆盖定义层即零组件改动整体生效；
+   正文文字 token（--text/--text-muted/--icon）不覆盖，主题浅灰在深金棕底对比度约 9:1 可读；
+   门页场景变量在 .pv-door-page 内层优先，小说阅读器 --nv-* 独立，均不受影响。 */
+:root[data-skin="skin-01"][data-theme="dark"],
+:root[data-skin="skin-02"][data-theme="dark"],
+:root[data-skin="skin-03"][data-theme="dark"] {
+  --bg: var(--pv-skin-bg);
+  --bg-2: color-mix(in srgb, var(--pv-skin-surface) 92%, var(--pv-skin-bg));
+  /* v5：--bg-3 比 bg 深一档（侧栏底色），避免与页面背景拉平 */
+  --bg-3: color-mix(in srgb, var(--pv-skin-bg) 85%, #000);
+  --titlebar: color-mix(in srgb, var(--pv-skin-surface) 92%, var(--pv-skin-bg));
+  --panel: color-mix(in srgb, var(--pv-skin-surface) 82%, transparent);
+  --panel-solid: var(--pv-skin-surface);
+  --panel-2: color-mix(in srgb, var(--pv-skin-surface) 88%, #fff);
+  --popover: color-mix(in srgb, var(--pv-skin-surface) 92%, transparent);
+  --menu-popover: color-mix(in srgb, var(--pv-skin-surface) 88%, transparent);
+  --menu-hover: color-mix(in srgb, var(--gold) 14%, transparent);
+  --input: color-mix(in srgb, var(--pv-skin-surface) 60%, transparent);
+  --border: color-mix(in srgb, var(--gold) 22%, var(--pv-skin-bg));
+}
+
+/* ADR-0024 v5 尊享感：三稿暗色下背景右上角金色光晕（克制级），覆盖 .manager-app / .app-shell 的中性底色 */
+/* ADR-0024 v12：背景墙覆盖整个 manager 外壳（含侧边栏区域，避免侧栏处墙被切断）——金晕 + 金楣 + 墙纹 + 地面 + 墙底 */
+:root[data-skin="skin-01"][data-theme="dark"] .manager-app,
+:root[data-skin="skin-02"][data-theme="dark"] .manager-app,
+:root[data-skin="skin-03"][data-theme="dark"] .manager-app {
+  background:
+    radial-gradient(1100px 460px at 85% -12%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, transparent) 0%, color-mix(in srgb, var(--gold) 6%, transparent) 4px, transparent 10px),
+    var(--pv-wall-tex),
+    var(--pv-floor-band),
+    var(--pv-wall-bg);
+  background-size: auto, auto, var(--pv-wall-tex-size), auto, auto;
+  background-blend-mode: normal, normal, var(--pv-wall-blend), normal, normal;
+}
+
+/* ADR-0024 v6 背景墙：三稿暗色下把门页墙面氛围扩展到全应用（html 层定义，.app-shell/.manager-app 继承；
+   门页块 .pv-door-page 内层定义特异性更高，门页视觉不变）。纹理透明度约为门页 60-70%（氛围化，保内容可读）。 */
+:root[data-skin="skin-01"][data-theme="dark"],
+:root[data-skin="skin-03"][data-theme="dark"] {
+  --pv-wall-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.1' stroke-width='1.5'%3E%3Cpath d='M-20 250C60 230 90 175 150 185S260 135 340 145'/%3E%3Cpath d='M-10 85C70 105 120 55 200 75S300 25 340 35'/%3E%3Cpath d='M30 340C75 290 130 300 180 250S280 255 330 215'/%3E%3Cpath d='M-30 170C40 160 90 120 150 130S260 90 340 100'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pv-wall-tex-size: 320px 320px, 140px 140px;
+  --pv-wall-blend: screen, overlay;
+  --pv-wall-bg: radial-gradient(120% 95% at 50% 34%, #17130f 0%, #0d0b08 55%, #060505 100%);
+  --pv-floor-band: linear-gradient(180deg, rgba(10,8,5,0) 0%, rgba(10,8,5,.3) 60%, rgba(7,6,5,.92) 100%);
+  /* v7 金属质感（框架 UI）：暗金金属渐变（v8 去浮雕纹理、v9 去拉丝后仅剩渐变） */
+  --pv-metal-grad: linear-gradient(180deg,
+    color-mix(in srgb, var(--gold) 22%, var(--pv-skin-bg)) 0%,
+    color-mix(in srgb, var(--gold) 9%, var(--pv-skin-bg)) 42%,
+    color-mix(in srgb, var(--gold) 3%, var(--pv-skin-bg)) 100%);
+}
+:root[data-skin="skin-02"][data-theme="dark"] {
+  --pv-wall-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23ffd34d' stroke-opacity='0.06' stroke-width='1.4'%3E%3Cpath d='M0 72 72 0M0 0l72 72'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, rgba(255,220,140,.035) 0 2px, transparent 2px 84px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pv-wall-tex-size: 72px 72px, auto, 140px 140px;
+  --pv-wall-blend: overlay, normal, overlay;
+  --pv-wall-bg: radial-gradient(120% 95% at 50% 34%, #2e1e0c 0%, #1a1107 55%, #0b0703 100%);
+  --pv-floor-band: linear-gradient(180deg, rgba(26,16,6,0) 0%, rgba(26,16,6,.3) 60%, rgba(18,11,5,.92) 100%);
+  /* v7 金属质感（框架 UI）：暗金金属渐变（v8 去浮雕纹理、v9 去拉丝后仅剩渐变） */
+  --pv-metal-grad: linear-gradient(180deg,
+    color-mix(in srgb, var(--gold) 26%, var(--pv-skin-bg)) 0%,
+    color-mix(in srgb, var(--gold) 11%, var(--pv-skin-bg)) 42%,
+    color-mix(in srgb, var(--gold) 4%, var(--pv-skin-bg)) 100%);
+}
+
+/* ADR-0024 v6：内容区与主应用背景换墙（金晕 + 顶部金楣 + 淡化墙纹 + 底部地面渐变 + 墙底渐变；卡片半透明表面透出纹理） */
+:root[data-skin="skin-01"][data-theme="dark"] .app-shell,
+:root[data-skin="skin-02"][data-theme="dark"] .app-shell,
+:root[data-skin="skin-03"][data-theme="dark"] .app-shell {
+  background:
+    radial-gradient(1100px 460px at 85% -12%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--gold) 20%, transparent) 0%, color-mix(in srgb, var(--gold) 6%, transparent) 4px, transparent 10px),
+    var(--pv-wall-tex),
+    var(--pv-floor-band),
+    var(--pv-wall-bg);
+  background-size: auto, auto, var(--pv-wall-tex-size), auto, auto;
+  background-blend-mode: normal, normal, var(--pv-wall-blend), normal, normal;
+}
+
+/* ADR-0024 v10：主应用框架金属化（与 manager 同配方：暗金金属渐变 + 顶部金楣 + 内高光），仅三稿暗色 */
+:root[data-skin="skin-01"][data-theme="dark"] .app-titlebar,
+:root[data-skin="skin-02"][data-theme="dark"] .app-titlebar,
+:root[data-skin="skin-03"][data-theme="dark"] .app-titlebar,
+:root[data-skin="skin-01"][data-theme="dark"] .app-rail,
+:root[data-skin="skin-02"][data-theme="dark"] .app-rail,
+:root[data-skin="skin-03"][data-theme="dark"] .app-rail {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--gold) 26%, transparent) 0%, transparent 5px),
+    var(--pv-metal-grad);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+/* ADR-0024 v10 交互细节金化（仅三稿暗色）：focus 环、滚动条、选区、表单 accent-color */
+:root[data-skin="skin-01"][data-theme="dark"] button:focus-visible,
+:root[data-skin="skin-02"][data-theme="dark"] button:focus-visible,
+:root[data-skin="skin-03"][data-theme="dark"] button:focus-visible,
+:root[data-skin="skin-01"][data-theme="dark"] a:focus-visible,
+:root[data-skin="skin-02"][data-theme="dark"] a:focus-visible,
+:root[data-skin="skin-03"][data-theme="dark"] a:focus-visible,
+:root[data-skin="skin-01"][data-theme="dark"] input:focus-visible,
+:root[data-skin="skin-02"][data-theme="dark"] input:focus-visible,
+:root[data-skin="skin-03"][data-theme="dark"] input:focus-visible {
+  outline-color: color-mix(in srgb, var(--gold) 60%, #2a1d08);
+}
+:root[data-skin="skin-01"][data-theme="dark"] ::-webkit-scrollbar-thumb,
+:root[data-skin="skin-02"][data-theme="dark"] ::-webkit-scrollbar-thumb,
+:root[data-skin="skin-03"][data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--gold) 22%, var(--pv-skin-bg));
+}
+:root[data-skin="skin-01"][data-theme="dark"] ::-webkit-scrollbar-thumb:hover,
+:root[data-skin="skin-02"][data-theme="dark"] ::-webkit-scrollbar-thumb:hover,
+:root[data-skin="skin-03"][data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--gold) 34%, var(--pv-skin-bg));
+}
+:root[data-skin="skin-01"][data-theme="dark"] ::selection,
+:root[data-skin="skin-02"][data-theme="dark"] ::selection,
+:root[data-skin="skin-03"][data-theme="dark"] ::selection {
+  color: var(--pv-skin-bg);
+  background: color-mix(in srgb, var(--gold) 80%, transparent);
+}
+:root[data-skin="skin-01"][data-theme="dark"] input[type="checkbox"],
+:root[data-skin="skin-02"][data-theme="dark"] input[type="checkbox"],
+:root[data-skin="skin-03"][data-theme="dark"] input[type="checkbox"],
+:root[data-skin="skin-01"][data-theme="dark"] input[type="radio"],
+:root[data-skin="skin-02"][data-theme="dark"] input[type="radio"],
+:root[data-skin="skin-03"][data-theme="dark"] input[type="radio"],
+:root[data-skin="skin-01"][data-theme="dark"] input[type="range"],
+:root[data-skin="skin-02"][data-theme="dark"] input[type="range"],
+:root[data-skin="skin-03"][data-theme="dark"] input[type="range"] {
+  accent-color: var(--gold);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; min-width: 820px; min-height: 100vh; }
+body { background: var(--bg-3); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+h1 { font-family: var(--font-serif); font-weight: 700; letter-spacing: .01em; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; }
+.app-shell {
+  display: grid;
+  grid-template-rows: var(--titlebar-height) minmax(0, 1fr);
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  grid-template-areas: "title title" "side main";
+  height: 100dvh;
+  overflow: clip;
+  background: var(--bg-3);
+  border-radius: 10px;
+}
+.app-shell > .app-rail { grid-area: side; }
+.app-shell > .content { grid-area: main; min-width: 0; overflow: auto; }
+.content { min-width: 0; }
+
+/* Custom titlebar & window controls (frameless window) */
+.window-controls { display: flex; height: 100%; align-items: stretch; flex: none; }
+.window-control { display: grid; place-items: center; width: 46px; border: 0; background: transparent; color: color-mix(in srgb, var(--text) 55%, transparent); transition: background .12s ease, color .12s ease; }
+.window-control:hover { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.window-control-close:hover { background: color-mix(in srgb, var(--danger) 50%, transparent); color: #fff; }
+.app-titlebar {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--titlebar-height);
+  padding-left: 12px;
+  background: transparent;
+  user-select: none;
+}
+.app-titlebar-mark { display: grid; place-items: center; width: 24px; height: 24px; color: var(--gold-strong); }
+.app-titlebar-mark svg { width: 18px; height: 18px; }
+.app-titlebar-name { font-size: 12.5px; font-weight: 600; color: var(--text); letter-spacing: .01em; }
+.app-titlebar-spacer { flex: 1; height: 100%; }
+
+/* Frameless window: transparent body + rounded shell (sigma style) */
+.manager-shell, .app-shell { position: relative; }
+.manager-shell { height: 100dvh; overflow: clip; border-radius: 10px; background: var(--bg-3); }
+
+/* ADR-0022 修订：启动首帧门禁。设置与启动页面判定完成前只显示空壳底色，
+   避免「先闪单文件工具页再跳保险箱」的路由抖动。 */
+.app-boot { height: 100dvh; background: var(--bg-3); border-radius: 10px; }
+html.is-maximized .manager-shell, html.is-maximized .app-shell { border-radius: 0; }
+
+/* Sigma-style select (port of sigma-ui-select-*) */
+.ui-select { position: relative; display: inline-flex; min-width: 8rem; }
+.ui-select-trigger {
+  display: flex;
+  width: 100%;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--input);
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: left;
+}
+.ui-select-trigger:focus-visible { outline: 2px solid color-mix(in srgb, var(--ring) 50%, transparent); outline-offset: -2px; }
+.ui-select-trigger:disabled { cursor: not-allowed; opacity: .5; }
+.ui-select-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select-chevron { flex: none; width: 1rem; height: 1rem; opacity: .5; }
+.ui-select-content {
+  position: fixed;
+  z-index: 600;
+  overflow: hidden auto;
+  min-width: 8rem;
+  max-height: 24rem;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--popover);
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 2px 10px rgb(0 0 0 / 10%);
+  color: var(--text);
+  animation: ui-select-in .15s ease-out;
+  transform-origin: top;
+}
+.ui-select-content.is-up { animation-name: ui-select-in-up; transform-origin: bottom; }
+@keyframes ui-select-in {
+  from { filter: blur(4px); transform: translateY(-1rem) scaleY(.98); opacity: .4; }
+  to { filter: blur(0); transform: none; opacity: 1; }
+}
+@keyframes ui-select-in-up {
+  from { filter: blur(4px); transform: translateY(1rem) scaleY(.98); opacity: .4; }
+  to { filter: blur(0); transform: none; opacity: 1; }
+}
+.ui-select-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: .375rem 2rem .375rem .5rem;
+  border-radius: var(--radius-sm);
+  font-size: .875rem;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+.ui-select-item.is-active { background-color: color-mix(in srgb, var(--text) 5%, transparent); }
+.ui-select-item.is-disabled { pointer-events: none; opacity: .5; }
+.ui-select-check { position: absolute; right: .5rem; display: flex; width: .875rem; height: .875rem; align-items: center; justify-content: center; }
+
+/* Sigma infusion layer: blurred default wallpaper above the UI, below overlays */
+.app-shell::before, .manager-shell::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: 100;
+  pointer-events: none;
+  background: url("/backdrops/exile.jpg") center / cover no-repeat;
+  filter: blur(var(--infusion-blur)) brightness(100%) contrast(100%);
+  opacity: var(--infusion-opacity);
+}
+.app-shell::after, .manager-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 101;
+  pointer-events: none;
+  background-image: var(--grain);
+  mix-blend-mode: overlay;
+  opacity: .05;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 18%, transparent); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }

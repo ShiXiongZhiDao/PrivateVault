@@ -1,0 +1,25 @@
+[package]
+name = "vault-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "vault-benchmark"
+path = "src/main.rs"
+
+[dependencies]
+vault-crypto.workspace = true
+vault-engine.workspace = true
+vault-io.workspace = true
+vault-security.workspace = true
+secrecy.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+windows-sys.workspace = true
+
+[lints]
+workspace = true

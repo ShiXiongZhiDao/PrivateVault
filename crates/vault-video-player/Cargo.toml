@@ -1,0 +1,51 @@
+[package]
+name = "vault-video-player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["production"]
+production = ["dep:libloading", "dep:sha2", "dep:vault-manager-media", "dep:zeroize"]
+preview = []
+nsh-controls = ["dep:nsh-platform-windows", "dep:nsh-core", "dep:nsh-engine"]
+
+[dependencies]
+libloading = { version = "0.9", optional = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sha2 = { workspace = true, optional = true }
+thiserror.workspace = true
+vault-manager-media = { workspace = true, optional = true }
+zeroize = { workspace = true, optional = true }
+nsh-platform-windows = { version = "=0.7.2", default-features = false, optional = true }
+nsh-core = { version = "=0.7.2", default-features = false, optional = true }
+nsh-engine = { version = "=0.7.2", default-features = false, optional = true }
+
+[[bin]]
+name = "private-video-preview"
+path = "src/bin/private-video-preview.rs"
+required-features = ["preview"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_System_SystemServices",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+serde_json.workspace = true
+vault-manager-engine = { path = "../vault-manager-engine" }
+env_logger = "0.11"
+
+[lints]
+workspace = true

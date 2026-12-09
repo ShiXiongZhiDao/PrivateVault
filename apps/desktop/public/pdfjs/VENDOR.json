@@ -1,0 +1,22 @@
+{
+  "package": "pdfjs-dist",
+  "version": "6.5.438",
+  "source": "npm registry tarball verified by package-lock.json integrity",
+  "files": [
+    {
+      "path": "pdf.mjs",
+      "bytes": 891540,
+      "sha256": "cbabeebf4df66f3fe736f2fa2792d332e019a878b0aa88d5e2be17d439079de4"
+    },
+    {
+      "path": "pdf.worker.mjs",
+      "bytes": 2248830,
+      "sha256": "43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    }
+  ]
+}
