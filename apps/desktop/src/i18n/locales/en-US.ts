@@ -55,6 +55,8 @@ export default {
     language: "Language", languageHint: "Choose the interface language", zh: "中文", en: "English", openFolder: "Open folder after completion", openFolderHint: "Open the output folder after a successful operation",
     filenameMode: "Default filename mode", saved: "Settings saved", save: "Save settings", saving: "Saving…", saveFailed: "Could not save settings. Check and retry.",
     startupPage: "Startup page", startupPageHint: "Choose which page opens when the app starts", manager: "Vault", home: "Encrypt / Decrypt",
+    autostart: "Start Private Vault at sign-in", autostartHint: "Starts in the background after you sign in to Windows and stays in the system tray without opening a window. Off by default.",
+    autostartFailed: "Could not change the startup setting. Check and retry.",
     autoCheckUpdates: "Automatically check for updates", autoCheckUpdatesHint: "Check once after startup. Only the version manifest is requested; no identity is uploaded.",
   },
   vaultSkin00: "Classic", vaultSkin01: "Sovereign Black & Gold", vaultSkin02: "Imperial Gold", vaultSkin03: "Dragon Gilt",

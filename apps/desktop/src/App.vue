@@ -31,6 +31,10 @@ function applyTheme() {
 function applyLanguage() {
   i18n.global.locale.value = settings.resolvedLanguage;
   document.documentElement.lang = settings.resolvedLanguage === "zh" ? "zh-CN" : "en";
+  // ADR-0042：托盘菜单文案跟随生效语言；浏览器 mock 模式没有托盘。
+  if ("__TAURI_INTERNALS__" in window) {
+    void api.setTrayLanguage(settings.resolvedLanguage).catch(() => {});
+  }
 }
 
 watch(() => settings.resolvedTheme, applyTheme);

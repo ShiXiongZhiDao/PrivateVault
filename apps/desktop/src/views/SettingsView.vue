@@ -16,6 +16,10 @@ const form = reactive<AppSettings>({ ...store.settings });
 const saved = ref(false);
 const saving = ref(false);
 const error = ref(false);
+/** ADR-0042：开机自启以注册表为准，单独读写，不随「保存设置」提交。 */
+const autostart = ref(false);
+const autostartBusy = ref(false);
+const autostartError = ref(false);
 const themes: Theme[] = ["system", "light", "dark"];
 const languages: Language[] = ["system", "zh", "en"];
 const modes: FilenameMode[] = ["original", "random"];
@@ -60,7 +64,32 @@ watch(
 
 onMounted(() => {
   if (store.loaded) Object.assign(form, store.settings);
+  loadAutostart();
 });
+
+/** ADR-0042：自启状态来自 HKCU Run，读失败保持「关闭」显示。 */
+async function loadAutostart() {
+  try {
+    autostart.value = await api.getAutostartStatus();
+  } catch {
+    autostart.value = false;
+  }
+}
+
+async function toggleAutostart() {
+  if (autostartBusy.value) return;
+  autostartBusy.value = true;
+  autostartError.value = false;
+  const next = !autostart.value;
+  try {
+    autostart.value = await api.setAutostart(next);
+  } catch {
+    autostartError.value = true;
+    await loadAutostart();
+  } finally {
+    autostartBusy.value = false;
+  }
+}
 </script>
 
 <template>
@@ -73,6 +102,7 @@ onMounted(() => {
       <div class="row"><div><h2>{{ t("settings.openFolder") }}</h2><p>{{ t("settings.openFolderHint") }}</p></div><button class="toggle" :class="{ on: form.openFolderAfter }" role="switch" :aria-checked="form.openFolderAfter" @click="form.openFolderAfter = !form.openFolderAfter"><span></span></button></div>
       <div class="row"><div><h2>{{ t("settings.filenameMode") }}</h2><p>{{ t("encrypt.filenameMode") }}</p></div><div class="segmented"><button v-for="mode in modes" :key="mode" :class="{ selected: form.filenameMode === mode }" @click="form.filenameMode = mode">{{ t(`encrypt.${mode}`) }}</button></div></div>
       <div class="row"><div><h2>{{ t("settings.startupPage") }}</h2><p>{{ t("settings.startupPageHint") }}</p></div><div class="segmented"><button v-for="page in startupPages" :key="page" :class="{ selected: form.startupPage === page }" @click="form.startupPage = page">{{ t(`settings.${page}`) }}</button></div></div>
+      <div class="row"><div><h2>{{ t("settings.autostart") }}</h2><p>{{ t("settings.autostartHint") }}</p><p v-if="autostartError" class="row-error" role="alert">{{ t("settings.autostartFailed") }}</p></div><button class="toggle" :class="{ on: autostart }" role="switch" :aria-checked="autostart" :disabled="autostartBusy" @click="toggleAutostart"><span></span></button></div>
       <div class="row"><div><h2>{{ t("settings.autoCheckUpdates") }}</h2><p>{{ t("settings.autoCheckUpdatesHint") }}</p></div><button class="toggle" :class="{ on: form.autoCheckUpdates }" role="switch" :aria-checked="form.autoCheckUpdates" @click="form.autoCheckUpdates = !form.autoCheckUpdates"><span></span></button></div>
     </section>
     <div class="save"><span v-if="saved"><Check :size="15" />{{ t("settings.saved") }}</span><p v-if="error" class="error" role="alert">{{ t("settings.saveFailed") }}</p><button :disabled="!store.loaded || saving" @click="save">{{ saving ? t("settings.saving") : t("settings.save") }}</button></div>
@@ -97,6 +127,8 @@ p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 .toggle span { display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s ease; }
 .toggle.on { background: var(--gold); }
 .toggle.on span { transform: translateX(18px); }
+.toggle:disabled { opacity: .6; cursor: progress; }
+.row-error { margin: 6px 0 0; color: var(--danger); font-size: 11px; }
 .save { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 20px; }
 .save span { display: flex; align-items: center; gap: 6px; color: var(--gold-strong); font-size: 11px; }
 .save .error { margin: 0; color: var(--danger); font-size: 11px; }

@@ -3,10 +3,10 @@
 // 用法：
 //   node scripts/generate-latest-json.mjs \
 //     --tag v2.1.0 \
-//     --sig "release/Private.Vault_2.1.0_x64-setup.exe.sig" \
+//     --sig "release/PrivateVault_2.1.0_x64-setup.exe.sig" \
 //     --notes RELEASE_NOTES.md \
 //     --repo ShiXiongZhiDao/PrivateVault \
-//     --asset "Private.Vault_2.1.0_x64-setup.exe" \
+//     --asset "PrivateVault_2.1.0_x64-setup.exe" \
 //     --output release/latest.json
 //
 // 约定：

@@ -55,6 +55,8 @@ export default {
     language: "语言", languageHint: "选择界面语言", zh: "中文", en: "English", openFolder: "完成后打开目录", openFolderHint: "操作成功后自动打开文件所在目录",
     filenameMode: "默认文件名模式", saved: "设置已保存", save: "保存设置", saving: "保存中…", saveFailed: "保存失败，请检查后重试",
     startupPage: "启动时默认进入", startupPageHint: "选择应用启动后默认显示的页面", manager: "保险箱", home: "加密解密页",
+    autostart: "开机时启动 Private Vault", autostartHint: "登录 Windows 后在后台启动，只驻留系统托盘，不弹出窗口。默认关闭。",
+    autostartFailed: "开机自启设置失败，请检查后重试",
     autoCheckUpdates: "启动时自动检查更新", autoCheckUpdatesHint: "启动后静默检查一次。只请求版本清单，不上传身份信息。",
   },
   vaultSkin00: "简洁初版", vaultSkin01: "至尊黑金", vaultSkin02: "土豪金", vaultSkin03: "龙纹鎏金",

@@ -58,6 +58,11 @@ export const api = {
   openOutput: () => call<void>("open_output_directory"),
   getSettings: () => call<AppSettings>("get_settings"),
   updateSettings: (settings: AppSettings) => call<AppSettings>("update_settings", { settings }),
+  /** ADR-0042：开机自启以注册表为准，不写进 settings.json。 */
+  getAutostartStatus: () => call<boolean>("get_autostart_status"),
+  setAutostart: (enabled: boolean) => call<boolean>("set_autostart", { enabled }),
+  /** ADR-0042：把生效语言推给托盘菜单。 */
+  setTrayLanguage: (language: string) => call<void>("set_tray_language", { language }),
   /** 组件不直接调用 Tauri API，统一经这里（docs/ARCHITECTURE.md §8）。 */
   appVersion: () => (isDesktop() ? getVersion() : Promise.resolve("—")),
   /** ADR-0040：便携版没有安装器可执行，只能跳转下载页。 */

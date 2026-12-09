@@ -2,6 +2,7 @@ use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -17,11 +18,13 @@ use vault_core::{
 use vault_manager_core::ManagerService;
 use vault_video_player::{PlayerConfig, PlayerError, PlayerThread};
 
+mod autostart;
 mod backup;
 mod manager;
 mod media;
 mod rate_limit;
 mod registry;
+mod tray;
 mod video;
 mod viewer;
 
@@ -157,6 +160,10 @@ pub struct AppState {
     /// ADR-0028：查看器窗口注册表（label → 资产）与共享窗口矩形记忆路径。
     viewer_windows: viewer::ViewerWindowRegistry,
     viewer_rect_path: PathBuf,
+    /// ADR-0042：托盘菜单文案语言（前端推送的生效语言：zh / en）。
+    tray_language: Mutex<String>,
+    /// ADR-0042：托盘「退出」已经把关闭语义改成真正退出，关闭事件不再拦截。
+    exiting: AtomicBool,
 }
 
 struct VideoSession {
@@ -234,7 +241,30 @@ impl AppState {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.join("viewer-window.json"),
+            tray_language: Mutex::new("zh".to_owned()),
+            exiting: AtomicBool::new(false),
         })
+    }
+
+    fn tray_language(&self) -> String {
+        self.tray_language
+            .lock()
+            .map(|language| language.clone())
+            .unwrap_or_else(|_| "zh".to_owned())
+    }
+
+    fn set_tray_language(&self, language: &str) {
+        if let Ok(mut current) = self.tray_language.lock() {
+            *current = if language == "en" { "en" } else { "zh" }.to_owned();
+        }
+    }
+
+    fn mark_exiting(&self) {
+        self.exiting.store(true, Ordering::SeqCst);
+    }
+
+    fn is_exiting(&self) -> bool {
+        self.exiting.load(Ordering::SeqCst)
     }
 
     fn save_settings(&self, settings: &AppSettings) -> VaultResult<()> {
@@ -801,6 +831,26 @@ fn update_settings(app: AppHandle, settings: AppSettings) -> CommandResult<AppSe
     Ok(settings)
 }
 
+/// ADR-0042：开机自启的当前状态，以注册表为准（不写进 settings.json）。
+#[tauri::command]
+fn get_autostart_status() -> bool {
+    autostart::is_enabled()
+}
+
+/// ADR-0042：开启/关闭开机自启，返回写入后的真实状态。
+#[tauri::command]
+fn set_autostart(enabled: bool) -> Result<bool, String> {
+    autostart::set_enabled(enabled)?;
+    Ok(autostart::is_enabled())
+}
+
+/// ADR-0042：前端把生效语言推给托盘菜单（启动与切换语言时各一次）。
+#[tauri::command]
+fn set_tray_language(app: AppHandle, language: String) {
+    app.state::<AppState>().set_tray_language(&language);
+    let _ = tray::refresh_menu(&app);
+}
+
 #[cfg(target_os = "windows")]
 const INSTALL_EXE_NAME: &str = "privatevault.exe";
 
@@ -985,18 +1035,39 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .setup(|app| {
             app.manage(AppState::load(app.handle())?);
+            // ADR-0042：托盘常驻；创建失败只记日志，关闭窗口回退为旧的「关闭即退出」。
+            if let Err(error) = tray::install(app.handle()) {
+                eprintln!("Private Vault: 托盘创建失败，关闭窗口将直接退出：{error}");
+            }
+            // ADR-0042：自启启动（--background）只驻留托盘，不弹主窗口。
+            let background_launch =
+                autostart::is_background_launch(&std::env::args().collect::<Vec<_>>());
             if let Some(window) = app.get_webview_window("main") {
                 #[cfg(target_os = "windows")]
                 disable_native_context_menus(&window);
                 #[cfg(target_os = "windows")]
                 apply_round_region(&window);
+                if !background_launch {
+                    let _ = window.show();
+                }
                 let close_app = app.handle().clone();
                 let region_window = window.clone();
                 window.on_window_event(move |event| {
-                    if matches!(event, WindowEvent::CloseRequested { .. }) {
-                        close_app.state::<AppState>().close_video_player();
-                        // ADR-0028：主窗口关闭即关闭全部查看器窗口。
-                        viewer::close_all(&close_app);
+                    if let WindowEvent::CloseRequested { api, .. } = event {
+                        if close_app.state::<AppState>().is_exiting() {
+                            return;
+                        }
+                        // 有托盘：关闭只是隐藏（进程与保险箱会话继续）；
+                        // 没有托盘：保持旧的「关闭即退出」，避免隐藏后无处唤回。
+                        if close_app.tray_by_id(tray::TRAY_ID).is_some() {
+                            api.prevent_close();
+                            close_app.state::<AppState>().close_video_player();
+                            // ADR-0028：主窗口关闭即关闭全部查看器窗口。
+                            viewer::close_all(&close_app);
+                            if let Some(window) = close_app.get_webview_window("main") {
+                                let _ = window.hide();
+                            }
+                        }
                     }
                     #[cfg(target_os = "windows")]
                     if matches!(event, WindowEvent::Resized(_)) {
@@ -1004,6 +1075,8 @@ pub fn run() {
                     }
                 });
             }
+            // ADR-0042：已开启自启时把注册表命令行刷新为当前 exe（升级/换目录后自愈）。
+            autostart::sync_command_line();
             let startup_paths = std::env::args_os().skip(1).map(PathBuf::from);
             app.state::<AppState>().queue_open_paths(startup_paths);
             let auto_lock_app = app.handle().clone();
@@ -1085,6 +1158,9 @@ pub fn run() {
             open_output_directory,
             get_settings,
             update_settings,
+            get_autostart_status,
+            set_autostart,
+            set_tray_language,
             is_installed_build,
             open_release_page,
             open_about_link,
@@ -1312,6 +1388,8 @@ mod tests {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.0.join("viewer-window.json"),
+            tray_language: Mutex::new("zh".to_owned()),
+            exiting: AtomicBool::new(false),
         };
         let container = directory.0.join("secret.PVAULT");
         let unrelated = directory.0.join("notes.txt");
@@ -1352,6 +1430,8 @@ mod tests {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.0.join("viewer-window.json"),
+            tray_language: Mutex::new("zh".to_owned()),
+            exiting: AtomicBool::new(false),
         };
 
         let state = &state;
