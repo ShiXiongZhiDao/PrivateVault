@@ -4,7 +4,7 @@ import { ShieldCheck } from "@lucide/vue";
 import VaultMark from "../components/VaultMark.vue";
 import { computed, ref, onMounted } from "vue";
 import { managerApi } from "../manager/api";
-import { api } from "../services/tauri";
+import { api, isDesktop } from "../services/tauri";
 import { useManagerStore } from "../manager/store/manager";
 import { useTaskStore } from "../stores/tasks";
 import { useUpdaterStore } from "../stores/updater";
@@ -15,6 +15,34 @@ const engineVersion = ref("—");
 const updater = useUpdaterStore();
 const manager = useManagerStore();
 const tasks = useTaskStore();
+
+/** ADR-0041：二维码走远端仓库，GitHub raw 失败后回退 Gitee raw；全部失败只留文字。 */
+const QR_MIRRORS = [
+  "https://raw.githubusercontent.com/ShiXiongZhiDao/BrandAssets/main/images/about/",
+  "https://gitee.com/ShiXiongZhiDao/BrandAssets/raw/main/images/about/",
+];
+const QR_FILES: Record<"wechat" | "alipay" | "wechatPay", string> = {
+  wechat: "wechat-official.png",
+  alipay: "alipay.png",
+  wechatPay: "wechat-pay.png",
+};
+type QrKey = keyof typeof QR_FILES;
+const qrMirror = ref<Record<QrKey, number>>({ wechat: 0, alipay: 0, wechatPay: 0 });
+
+function qrSrc(key: QrKey): string {
+  const index = qrMirror.value[key];
+  return index < QR_MIRRORS.length ? `${QR_MIRRORS[index]}${QR_FILES[key]}` : "";
+}
+
+function nextMirror(key: QrKey): void {
+  if (qrMirror.value[key] < QR_MIRRORS.length) qrMirror.value[key] += 1;
+}
+
+/** 外链走后端白名单命令，前端拼不出任意 URL；浏览器预览下静默忽略。 */
+function openAboutLink(key: "website" | "github" | "gitee"): void {
+  if (!isDesktop()) return;
+  void api.openAboutLink(key).catch(() => undefined);
+}
 
 /** 有活动任务时安装会打断任务；保险箱已解锁时先锁定再安装（ADR-0040）。 */
 const tasksBlocked = computed(() => tasks.active || manager.activeTasks.length > 0);
@@ -94,6 +122,39 @@ onMounted(() => {
 
     <section class="notice"><ShieldCheck :size="22" /><div><h2>{{ t("about.security") }}</h2><p>{{ t("about.securityDesc") }}</p></div></section>
 
+    <section class="card">
+      <h2>{{ t("about.author") }}</h2>
+      <p>{{ t("about.authorDesc") }}</p>
+      <div class="link-row">
+        <button type="button" @click="openAboutLink('website')">{{ t("about.website") }}</button>
+        <button type="button" @click="openAboutLink('github')">{{ t("about.github") }}</button>
+        <button type="button" @click="openAboutLink('gitee')">{{ t("about.gitee") }}</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ t("about.wechat") }}</h2>
+      <img v-if="qrSrc('wechat')" class="qr qr-wide" :src="qrSrc('wechat')" :alt="t('about.wechatQrAlt')" @error="nextMirror('wechat')">
+      <p v-else class="qr-fallback">{{ t("about.wechatQrFail") }}</p>
+    </section>
+
+    <section class="card">
+      <h2>{{ t("about.sponsor") }}</h2>
+      <p>{{ t("about.sponsorDesc") }}</p>
+      <div class="qr-grid">
+        <div class="qr-item">
+          <img v-if="qrSrc('alipay')" class="qr" :src="qrSrc('alipay')" :alt="t('about.alipayQrAlt')" @error="nextMirror('alipay')">
+          <p v-else class="qr-fallback">{{ t("about.alipayQrFail") }}</p>
+          <span>{{ t("about.alipay") }}</span>
+        </div>
+        <div class="qr-item">
+          <img v-if="qrSrc('wechatPay')" class="qr" :src="qrSrc('wechatPay')" :alt="t('about.wechatPayQrAlt')" @error="nextMirror('wechatPay')">
+          <p v-else class="qr-fallback">{{ t("about.wechatPayQrFail") }}</p>
+          <span>{{ t("about.wechatPay") }}</span>
+        </div>
+      </div>
+    </section>
+
     <div v-if="confirmOpen" class="modal-overlay" role="presentation" @click.self="confirmOpen = false">
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="update-confirm-title">
         <h2 id="update-confirm-title">{{ t("about.update.confirmTitle") }}</h2>
@@ -132,6 +193,19 @@ h1 { margin: 0; font-size: 36px; }
 .notice > svg { color: var(--gold-strong); flex: 0 0 auto; }
 .notice h2 { margin: 0 0 7px; font-size: 14px; }
 .notice p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.card { margin-top: 20px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.card h2 { margin: 0; font-size: 14px; }
+.card p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.link-row button { min-height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 11px; cursor: pointer; }
+.link-row button:hover { border-color: var(--cta-border); }
+.qr { display: block; width: 150px; height: 150px; margin-top: 14px; border-radius: 8px; background: var(--bg); object-fit: contain; }
+.qr-wide { width: 100%; max-width: 420px; height: auto; }
+.qr-grid { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 14px; }
+.qr-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.qr-item .qr { margin-top: 0; }
+.qr-item span { color: var(--muted); font-size: 11px; }
+.qr-fallback { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .modal-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: #00000066; }
 .modal { width: min(420px, 100%); padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 20px 60px #00000033; }
 .modal h2 { margin: 0; font-size: 16px; }

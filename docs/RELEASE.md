@@ -51,6 +51,20 @@ The NSIS installer is additionally signed with a project-specific **minisign** k
 
 Automatic updates apply only to installed builds and are described above. Portable ZIP users still update by manually downloading a newer package. The in-app check reports the available version and its short release notes; do not assume a newer version is compatible merely because the application remains installed.
 
+## Release notes policy（发布说明规则）
+
+`RELEASE_NOTES.md` is a **public** document: it ships in the portable ZIP, is attached to the GitHub and Gitee releases, and its `## 本版要点` / `## Highlights` section becomes the `notes` field of `latest.json`, which the in-app update prompt shows. Write it for users, not for maintainers.
+
+- State only the version, the kind of release (feature, fix, or maintenance), and one or two high-level, user-visible themes.
+- Mention the release version itself; `scripts/check-version.mjs` fails the release when `RELEASE_NOTES.md` does not contain it.
+- Do **not** include internal defect or task identifiers, commit hashes, ADR numbers, source file, module, function, path or crate names, test or CI details, validation matrices, or implementation specifics.
+- For security fixes, say only that hardening or a fix is included. Do not describe reproduction steps, affected internal components or exact cryptographic parameter changes. Give users enough to trust the release, not enough to help an attacker.
+- Keep the `## 本版要点` heading (the updater extracts it) and keep the whole file readable on one screen.
+- Detailed change records belong to the private commit history, pull requests, ADRs and the internal release report. Never copy them into `RELEASE_NOTES.md`.
+- When in doubt, omit the detail.
+
+**中文：对外发布说明只写版本主题，不写内部细节；完整变更记录留在私库的提交历史、评审记录与内部发布报告中。**
+
 ## Build workflow
 
 `.github/workflows/release.yml` runs on `windows-latest` when a maintainer pushes a tag matching `v*.*.*`; a manual `workflow_dispatch` can re-run an existing tag for backfill. It uses read-only repository permissions, Node.js 24, pnpm 11.20.0, and stable Rust. It performs these release gates in order:
@@ -87,7 +101,7 @@ After the build succeeds, the workflow publishes in this order:
 
 1. `publish-code` syncs the whitelisted source tree to the public GitHub and Gitee repositories (ADR-0038). The public repositories receive a single `sync: <sha12>` snapshot commit for this tag.
 2. `publish-release` downloads the build artifacts, verifies `SHA256SUMS.txt` and the signature/manifest presence, creates a **draft** GitHub Release in `ShiXiongZhiDao/PrivateVault`, uploads the installer, its signature, the portable ZIP, `latest.json`, `RELEASE_NOTES.md`, and `SHA256SUMS.txt`, then reveals the draft. Revealing creates the `v<version>` tag on the public repository at the current `main` snapshot.
-3. A separate `gitee-sync.yml` mirrors the installer, signature, portable ZIP, checksums, and release notes to the Gitee Release after the GitHub workflow succeeds, and writes a Gitee-specific `latest.json` to the `release` branch. It verifies the checksums and signature consistency again before uploading and skips attachments that already exist.
+3. A separate `gitee-sync.yml` mirrors the installer, signature, portable ZIP, checksums, and release notes to the Gitee Release after the GitHub workflow succeeds, and writes a Gitee-specific `latest.json` to the `release` branch. It verifies the checksums and signature consistency again before uploading and skips attachments that already exist. If Gitee rejects an attachment upload (large bodies from GitHub runners can stall: retries end in `write operation timed out`), the job no longer fails: it records a `::warning::`, keeps the successfully uploaded small files, and writes `latest.json` with the GitHub asset URL instead of the Gitee one, so the in-app updater keeps working. Re-run the workflow later from the Actions page or with `gh workflow run gitee-sync.yml -f tag=v<version>`; once the installer uploads, the manifest switches back to the Gitee direct link.
 
 Binaries are still **not Authenticode-signed**, but the update channel is minisign-signed. Gitee hosts the primary `latest.json` on the `release` branch; GitHub is the fallback endpoint. Portable ZIP users update manually.
 

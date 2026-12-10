@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 import { Check, Copy, Grid2X2, Info, KeyRound, Languages, List, LockKeyhole, Monitor, Palette, Pencil, RefreshCw, Save, ShieldCheck, Sparkles, Trash2 } from "@lucide/vue";
 import { errorMessage, managerApi } from "../api";
 import { api } from "../../services/tauri";
@@ -16,6 +17,7 @@ import type { AppearanceSettings, VaultSettings } from "../types";
 const store = useManagerStore();
 const settingsStore = useSettingsStore();
 const t = useManagerI18n();
+const router = useRouter();
 const autoLockOptions = computed(() => [
   { value: 5, label: `5 ${t.value("minutes")}` },
   { value: 10, label: `10 ${t.value("minutes")}` },
@@ -105,6 +107,20 @@ async function installUpdate() {
 onMounted(() => {
   void api.appVersion().then((value) => { currentVersion.value = value; });
 });
+
+/** ADR-0041：关于页在主应用；离开保险箱前先锁定，任务进行中不再跳转。 */
+async function openAboutPage() {
+  if (store.activeTasks.length) {
+    store.notify(t.value("aboutBusyTasks"), "info");
+    return;
+  }
+  try {
+    if (!store.status.locked) await store.lock();
+  } catch {
+    return;
+  }
+  await router.push("/about");
+}
 
 const recoveryEnabled = ref(false);
 const recoveryOpen = ref(false);
@@ -236,6 +252,14 @@ async function submitDelete() {
             <p>{{ t("updateNotes") }}</p>
             <pre class="pv-update-notes">{{ updateNotes }}</pre>
           </template>
+        </section>
+        <section class="pv-settings-card" aria-labelledby="about-page-title">
+          <h2 id="about-page-title"><Info :size="19" />{{ t("aboutPage") }}</h2>
+          <p>{{ t("aboutPageBody") }}</p>
+          <div class="pv-settings-row">
+            <div><strong>Private Vault</strong><p>{{ currentVersion }}</p></div>
+            <button class="pv-button" type="button" @click="openAboutPage"><Info :size="15" />{{ t("openAboutPage") }}</button>
+          </div>
         </section>
         <div class="pv-settings-save"><button class="pv-button pv-button-primary" type="button" :disabled="!dirty || Boolean(store.busy)" @click="save"><Save :size="16" />{{ store.busy === "settings" ? t("loading") : t("save") }}</button><span v-if="dirty" class="pv-status-text"><i class="pv-status-dot" data-state="pending" />{{ t("pending") }}</span></div>
       </div>

@@ -1,145 +1,120 @@
-# Private Vault
+<p align="center"><img src="apps/desktop/src-tauri/icons/icon.png" alt="Private Vault 图标" width="72" height="72"></p>
+<h1 align="center">Private Vault 私人数字资产保险箱</h1>
+<p align="center"><em>一款本地优先的私人数字资产保险箱，安全存储与管理重要文件，让隐私始终由你掌控。</em></p>
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="docs/PRODUCT.zh-CN.md">完整产品介绍</a></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" alt="Windows 10/11 x64">
+  <img src="https://img.shields.io/badge/docs-zh%20%C2%B7%20en-orange" alt="中英文文档">
+  <img src="https://img.shields.io/badge/privacy-local%20only-green" alt="全程本机，不上传">
+  <img src="https://img.shields.io/badge/release-v2.1.4-green" alt="v2.1.4">
+</p>
 
-[English](README.md) · [中文用户教程](docs/USER_GUIDE.zh-CN.md) · [English user guide](docs/USER_GUIDE.en-US.md) · [发布说明](RELEASE_NOTES.md) · [发布流程](docs/RELEASE.md) · [许可证](LICENSE)
+<p align="center"><img src="docs/assets/quickstart/01-unlock.png" alt="Private Vault 金库门解锁页" width="880"></p>
 
-Private Vault V1 是一款本地、免账号的桌面工具，可把单个文件加密为独立完整的 `.pvault` 容器，并解密或验证该容器。它面向 Windows 10/11 x64，使用当前用户安装的 NSIS 安装包。
+## ⬇️ 下载
 
-**不需要账号、服务器、云存储、遥测、自动上传、同步或在线密码找回。** 加密、解密和验证均在本机执行。安装版可选自动检查更新并就地安装；检查只请求版本清单，可在设置中关闭。便携版需手动更新。
+Windows 10/11 x64。二选一：
 
-> **密码丢失后无法恢复。** 没有重置链接、恢复密钥、后门或服务器副本。请妥善保管 `.pvault` 文件及其密码，并在删除原文件前备份两者。
+| 形态 | 文件 | 说明 | 渠道 |
+| --- | --- | --- | --- |
+| 安装版 | `PrivateVault_<版本号>_x64-setup.exe` | 按当前用户安装，界面可选简体中文或 English；支持应用内更新 | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
+| 便携版 | `Private-Vault-<版本号>-portable.zip` | 解压即用；新版本需手动下载 | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
 
-## 安装
+## 🗄️ 它是什么
 
-1. 从[项目 Releases](https://github.com/ShiXiongZhiDao/PrivateVault/releases) 下载 Windows x64 安装包（Gitee 镜像：<https://gitee.com/ShiXiongZhiDao/PrivateVault/releases>）。
-2. 安装 Microsoft Edge **WebView2 Runtime（x64）**。Private Vault 需要它显示界面。NSIS 安装包配置为在需要时下载 WebView2 引导程序，因此在未安装 WebView2 的电脑上安装可能需要网络。
-3. 运行 NSIS 安装包。它仅为**当前 Windows 用户**安装 Private Vault，提供 English 和简体中文。WebView2 的安装独立进行，须遵循 Microsoft 的要求，可能需要管理员批准。
-4. 启动 Private Vault。保险箱操作本身不需要网络连接。
+隐藏文件挡不住任何认真想翻的人——它只是没显示在资源管理器里。
 
-发布工作流构建的是未签名 Windows 二进制文件。校验和只能发现意外损坏，不能证明发布者身份。安装前请阅读[发布说明](docs/RELEASE.md)。
+Private Vault 是一个 Windows 桌面上的私人数字资产保险箱：照片、视频、合同、工作文件放进去，分类、预览、搜索都在里面完成；锁定之后，它只是一个打不开的文件夹。
 
-## 使用
+加密是它的底座，保险箱才是产品本身。
 
-### 加密文件
+它有两种形态，同一套密码习惯：
 
-1. 打开“加密文件”，选择一个文件并指定输出目录。
-2. 选择容器命名方式：保留原名（默认）或使用随机名称。结果以 `.pvault` 结尾。
-3. 输入并确认非空密码，或生成随机密码。
-4. 开始加密。Private Vault 不修改源文件，并拒绝覆盖已经存在的输出。
+- **保险箱（Manager）** —— 一个目录就是一座保险箱，可以建多个，各自独立密码。锁上之后目录里只剩密文；解锁之后是一个文件管理器，能浏览、预览、搜索、还原。
+- **单文件容器（`.pvault`）** —— 把一个文件装进独立的加密容器。拷到 U 盘或另一台电脑，输入密码就能原样恢复，不需要原来的电脑、账号或额外的密钥文件。
 
-应用支持最大 16 TiB 的明文文件。这是应用资源上限，不是 PVLT 交换格式的上限。
+两种形态都在本机加密、不上传任何文件。应用只会在检查更新（默认开启，可关闭）和加载关于页二维码图片时联网，从不上传文件或身份信息。
 
-### 解密容器
+## ✨ 核心能力
 
-1. 打开“解密文件”并选择 `.pvault` 文件。注册文件关联后，双击 `.pvault` 也可在 Private Vault 中打开。
-2. 可选择检查结构。**结构检查不需要密码，也不能证明文件真实完整。**
-3. 输入密码并运行预检。它会检查结构，认证包装密钥、Header、Metadata 和 Footer，然后显示恢复文件名和原始大小；此时尚未认证每个数据块，完整解密和完整验证才会执行该步骤。使用高于默认 Argon2id 参数的容器需要明确确认。
-4. 选择输出目录并开始解密。已有目标文件绝不会被替换。
+- **入库** — 文件、文件夹、多选、整批拖入，重复内容按 SHA-256 自动跳过，顶部有实时进度。
+- **浏览** — 图片、TXT、PDF、EPUB、漫画 CBZ、音频不用导出就能直接看，看到哪一页会自动记住。
+- **播放** — 视频走独立原生播放窗，MP4/MOV/MKV 与 H.264/HEVC 都能放；明文不进浏览器内核、不落临时文件，播放窗默认排除截图录屏。
+- **整理** — 文件夹、标签、收藏、按名称/标签/文件夹搜索、回收站；误删可找回。
+- **带走** — 任意单个文件打包成 `.pvault`，格式与协议公开，换台电脑只要密码就能恢复。
+- **上锁** — 自动锁定，锁屏或休眠即锁；关掉窗口后常驻托盘，开机自启可选。
 
-### 验证容器
+## 🖼️ 界面截图
 
-- **检查结构**：无需密码，检查容器布局，但不是完整完整性验证。
-- **完整验证**：需要密码，认证 Header、Metadata、Footer 和每个数据块；不会写出解密文件。
+金库门解锁、文件列表、在保险箱内直接预览 PDF，以及单文件加密入口。界面皮肤可切换，下面截图使用默认的至尊黑金皮肤。
 
-密码错误或认证数据损坏会报告为密码或完整性失败。解密失败不会发布最终明文。操作中断后，也可查看并清理临时文件记录。
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/02-files.png" alt="文件列表" width="440"><br><sub>文件列表：分类、标签、缩略图</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/03-preview.png" alt="在保险箱内预览 PDF" width="440"><br><sub>无需导出即可预览 PDF</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/04-single-file.png" alt="单文件加密入口" width="440"><br><sub>单文件加密 / 解密 / 验证</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/unlock.gif" alt="解锁过程" width="440"><br><sub>解锁：转盘 → 开门 → 进入保险箱</sub></td>
+  </tr>
+</table>
 
-### 密码与恢复规则
+## 🚀 快速开始
 
-- 恢复只需要 `.pvault` 文件、兼容软件和正确密码，不需要原电脑、账号、数据库或外部密钥文件。
-- 密码中的空格和大小写均有意义，不会被去除首尾空白。在接受的输入长度范围内，规范等价且规范化为 NFC 的 Unicode 文本会派生相同密钥。
-- 使用较长且唯一的密码。若把生成的密码复制到剪贴板，其他软件可能读取它。
-- 独立备份容器，并将密码与容器分开保护。依赖备份前先测试恢复。
-- Private Vault 不保护你主动解密后分享或同步的明文，也不能保护已被恶意软件完全控制的电脑。
+1. **建库** — 打开程序，选一个本地目录，设好密码。想留后路就在这一步生成恢复码。
+2. **入库** — 把文件或文件夹拖入窗口，进度条走完即完成加密落盘。
+3. **上锁** — 点锁定回到金库门；下次输入密码才进得去。
 
-## 独立恢复
+只想带走单个文件：走「加密文件」页，选文件 → 设密码 → 生成 `.pvault`。源文件保持不动，已存在的输出不会被覆盖。
 
-PVLT V1 是公开文档化的交换格式。实现兼容读取器所需的公开资料包括：
+完整步骤：[中文用户教程](docs/USER_GUIDE.zh-CN.md) · [English user guide](docs/USER_GUIDE.en-US.md)。
 
-- [容器字节布局](docs/FORMAT.md)
-- [密钥派生、加密、认证与发布规则](docs/CRYPTO_PROTOCOL.md)
-- [Argon2id 接受范围与资源策略](docs/KDF_POLICY.md)
-- [版本规则与长期兼容策略](docs/COMPATIBILITY.md)
+## ⚡ 速度与安全
 
-互操作数据位于 [`crates/vault-testkit/vectors`](crates/vault-testkit/vectors)：
+解锁保险箱会完整跑一次 Argon2id 密钥派生：保险箱默认 256 MiB，在 2015 年的四核笔记本上约 0.7 秒；`.pvault` 容器默认 64 MiB，约 0.17 秒。1 GiB 资产：加密约 18 秒、解密约 14 秒、完整验证约 3 秒——同一台机器实测，你的机器可能更快或更慢。保险箱内的预览是按需解密，不会先把整个保险箱解开。
 
-- `pvlt-v1.json`：密码学输入与精确输出。
-- `unicode18-nfc.json`：Unicode 18.0.0 NFC 区分测试用例。
-- `containers.json`：黄金容器的哈希、大小和测试专用密码。
-- `empty.pvault`、`small.pvault`、`small_b.pvault`、`multi.pvault`：确定性测试夹具，包括空文件和多块文件。
+**没有后门，也没有绕过认证的路。** 容器里任何一个字节被改动，验证都会失败；只有全部认证通过，才会写出明文。所以攻击者唯一能做的是猜密码，而每次猜测都要完整跑一遍 Argon2id——`.pvault` 默认 64 MiB、约 0.17 秒，保险箱默认 256 MiB、约 0.7 秒。这一点很关键：它让暴力枚举受内存带宽限制，堆显卡也换不来每秒几百万次。
 
-`cargo test --workspace --locked` 会运行 Rust 黄金向量测试。独立生成器为 [`generate_vectors.py`](crates/vault-testkit/generate_vectors.py)、 [`generate_containers.py`](crates/vault-testkit/generate_containers.py) 和 [`generate_unicode_vectors.py`](crates/vault-testkit/generate_unicode_vectors.py)。它们使用 `crates/vault-testkit/requirements-vectors.txt` 中固定的 Python 依赖、Node.js，以及测试工具 lockfile 中的 `@noble/ciphers` 2.4.0。Unicode 生成器明确要求 Python 3.13 / Unicode 15.1.0，并需要官方 Unicode 18.0.0 `NormalizationTest.txt` 输入。这些是测试数据和生成器，并非已完成的第三方恢复应用；测试夹具密码不得用于真实数据。
+| 密码长什么样 | 穷举耗时（`.pvault` 默认参数，单核，约每秒 6 次） |
+| --- | --- |
+| 6 位纯数字 | 约 2 天 |
+| 8 位小写字母 | 千年量级 |
+| 12 位大小写 + 数字 | 17 万亿年 |
 
-## 构建与测试
+保险箱默认的 256 MiB 参数让每次猜测的成本约提高到 4 倍，所以这张表是偏保守的情形。
 
-### 环境要求
+结论很直接：**密码强度就是全部安全性。** 用密码管理器生成 12 位以上的随机密码，这件事就没有实际风险。格式、协议和测试向量全部公开，任何人都能独立复核有没有后门——这是它比闭源加密软件更可信的地方。
 
-- 桌面构建使用 Windows 10/11 x64。
-- Git 与稳定版 Rust 工具链 **1.90 或更新版本**（edition 2024）。
-- Node.js **24** 与 pnpm **11.20.0**。
-- 带有“使用 C++ 的桌面开发”工作负载的 Microsoft Visual Studio Build Tools，以及 WebView2 Runtime。打包时 Tauri CLI 会获取 NSIS 构建工具。
-- Python 3 为可选项，用于发布校验和及独立向量生成。
+**放到网盘会怎样**：容器是密文，网盘的内容指纹比对对不上原始文件，所以不会因为“它是什么内容”被识别。但这不等于不会被处置——平台仍可能按账号行为、文件名或举报处理；能不能公开分享，取决于你放的内容本身是否合法。另外，上传等于把密文交给第三方，能不能打开只看密码；恢复码和备份不要放在同一个网盘里。
 
-前端使用 `apps/desktop/package.json` 声明的脚本：`dev`（`vite`）、`build`（`vue-tsc --noEmit && vite build`）、`preview`（`vite preview`）和 `tauri`（`tauri`）。锁定技术栈包括 Tauri 2、Vue 3、Vite 8、TypeScript 6 和 Tailwind CSS 4。Rust 密码学依赖版本锁定在 `Cargo.lock`；发布时不要重新生成 lockfile。
+## ⚠️ 你需要知道的
 
-### 命令
+- 恢复码只在生成时显示一次。Windows 剪贴板历史、云剪贴板、剪贴板管理工具可能留存复制内容，请离线保存；泄露恢复码等于交出整个保险箱。
+- 恢复只需要 `.pvault` 或保险箱目录，加上密码（或已配置的恢复码），不需要原来的电脑。
+- 密码里的空格和大小写都算数，不会被自动去掉。Office 文档目前只能存放，不能预览。
+- 安装包未做 Authenticode 签名，SmartScreen 或杀毒软件可能提示。请核对发布页提供的 SHA-256；校验和不是数字签名。
+- 本项目不声称已完成独立安全审计。完整边界、不支持项与校验和说明见[发布说明](RELEASE_NOTES.md) · [安全说明](docs/SECURITY.md) · [威胁模型](docs/THREAT_MODEL.md)。
 
-在仓库根目录的 PowerShell 中运行：
+## 🔧 从源码构建
+
+需要 Rust 1.90+、Node.js 24、pnpm 11.20、VS Build Tools 与 WebView2。三条命令跑通全部检查并打出安装包：
 
 ```powershell
-cargo fmt --all -- --check
 cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
-pnpm --dir apps/desktop install --frozen-lockfile
-pnpm --dir apps/desktop build
-```
-
-前端开发：
-
-```powershell
-pnpm --dir apps/desktop dev
-```
-
-构建当前用户 NSIS 安装包（配置中的 `beforeBuildCommand` 会运行 `pnpm build`）：
-
-```powershell
 pnpm --dir apps/desktop tauri build --bundles nsis
 ```
 
-安装包和独立可执行文件输出到 Cargo 目标目录，默认是仓库根目录下的 `target/release/`。若设置了 `CARGO_TARGET_DIR`，则使用 `$env:CARGO_TARGET_DIR\release`。
+完整环境要求、发布流程、容器格式与加密协议见 [RELEASE.md](docs/RELEASE.md)、[FORMAT.md](docs/FORMAT.md)、[CRYPTO_PROTOCOL.md](docs/CRYPTO_PROTOCOL.md)。
 
-修改解析器或引擎时，可运行有界畸形容器回归与 release 性能往返：
+## 📄 许可
 
-```powershell
-cargo run --locked --manifest-path crates/vault-testkit/runner/Cargo.toml --example mutation_runner
-cargo run --release -p vault-bench --bin vault-benchmark -- --size-gib 1
-```
-
-基准工具会创建临时零填充文件，测量 KDF 与流式操作，验证取消清理，比较源文件与恢复文件的 SHA-256，并在未指定 `--keep` 时删除工作目录。JSON 报告包含 `totalWallSeconds`；在 Windows 上，`cpuUtilizationPercent` 由 `GetProcessTimes` 获取的内核态与用户态 CPU 时间总和除以总墙钟时间得出。非 Windows 系统上该利用率为 `null`，但仍测量墙钟时间；多线程运行时进程 CPU 利用率可能超过 100%。大文件门槛使用 `--size-gib 10`，并需预留足够磁盘空间。
-
-### 校验和
-
-校验和生成器只使用 Python 标准库：
-
-```powershell
-python scripts/generate_checksums.py --output SHA256SUMS.txt installer.exe privatevault.exe Private-Vault-1.0.0-source.zip
-Get-FileHash -Algorithm SHA256 installer.exe
-Get-FileHash -Algorithm SHA256 privatevault.exe
-Get-FileHash -Algorithm SHA256 Private-Vault-1.0.0-source.zip
-```
-
-将显示的哈希与 `SHA256SUMS.txt` 比较。在装有 GNU coreutils 的系统上，可在同时包含清单及所有列出文件的目录运行 `sha256sum -c SHA256SUMS.txt`。准确的发布工作流见 [docs/RELEASE.md](docs/RELEASE.md)。
-
-## 安全与验证边界
-
-V1 使用每文件随机密钥、Argon2id、HKDF-SHA256、XChaCha20-Poly1305 和 HMAC-SHA256。只有容器全部认证成功后，才发布已认证的明文。这些设计性质不代表软件一定没有漏洞。
-
-本项目不声称已完成独立安全审计。已对五个解析器与长度目标运行有界 ASan/libFuzzer 测试，但这不能证明不存在漏洞。已记录的性能数据只代表测试机器，不代表其他设备的吞吐能力；本项目也不声称已完成物理双设备恢复测试。它不防御已被完全控制的电脑、弱密码或泄露密码、交换文件/缓存等系统残留，也不保护已解密明文被其他程序读取。请阅读 [SECURITY.md](docs/SECURITY.md) 和 [THREAT_MODEL.md](docs/THREAT_MODEL.md)。本软件不作任何保证。
-
-已执行的验收证据汇总见[测试计划](docs/TEST_PLAN.md)。它明确区分已执行检查与无法获得的设备或场景。
+**GPL-3.0-or-later**，完整条款见 [LICENSE](LICENSE)。第三方依赖保留各自许可证。
 
 ## ☕ 赞助作者
 
-如果 Private Vault 对你的数字资产安全有帮助，可以请作者喝杯咖啡——不影响任何功能。
-下面的收款码从公开图片仓库加载，不随安装包分发。
+不影响任何功能。收款码从公开图片仓库加载，不随安装包分发。
 
 | 支付宝 | 微信赞赏 |
 | --- | --- |
@@ -150,10 +125,6 @@ V1 使用每文件随机密钥、Argon2id、HKDF-SHA256、XChaCha20-Poly1305 和
 - 官网：[shixiongzhidao.cn](https://shixiongzhidao.cn)
 - GitHub：[github.com/ShiXiongZhiDao/PrivateVault](https://github.com/ShiXiongZhiDao/PrivateVault)
 - Gitee：[gitee.com/ShiXiongZhiDao/PrivateVault](https://gitee.com/ShiXiongZhiDao/PrivateVault)
-- 微信公众号：**师兄知道**——软件里「关于」页展示的是同一个。
+- 微信公众号：**师兄知道** —— 更多好玩有趣等你来
 
 <img src="https://raw.githubusercontent.com/ShiXiongZhiDao/BrandAssets/main/images/about/wechat-official.png" width="560" alt="微信公众号二维码横幅">
-
-## 许可证
-
-Private Vault 采用 **GPL-3.0-or-later**：GNU GPL 第 3 版，或由您选择的任何更新版本。完整许可证和项目声明见 [LICENSE](LICENSE)。分发和修改必须遵守其条款，包括适用的对应源码义务。第三方依赖保留各自许可证。

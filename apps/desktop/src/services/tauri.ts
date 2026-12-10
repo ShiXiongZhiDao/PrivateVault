@@ -68,6 +68,9 @@ export const api = {
   /** ADR-0040：便携版没有安装器可执行，只能跳转下载页。 */
   isInstalledBuild: () => (isDesktop() ? call<boolean>("is_installed_build") : Promise.resolve(false)),
   openReleasePage: () => (isDesktop() ? call<void>("open_release_page") : Promise.resolve()),
+  /** ADR-0041：关于页外链只接受后端白名单 key（website / github / gitee），前端拼不出任意 URL。 */
+  openAboutLink: (key: "website" | "github" | "gitee") =>
+    isDesktop() ? call<void>("open_about_link", { key }) : Promise.resolve(),
   discardPreflight: (sessionId: string) => call<void>("discard_preflight", { sessionId }),
   pendingTempFiles: () => call<JournalEntry[]>("list_pending_temp_files"),
   cleanupTempFiles: (entries: JournalEntry[]) => call<JournalEntry[]>("cleanup_temp_files", { entries }),
