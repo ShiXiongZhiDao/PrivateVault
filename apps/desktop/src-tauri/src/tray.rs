@@ -12,7 +12,7 @@ use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 
-use crate::{AppState, VAULT_LOCKED};
+use crate::{AppState, TrayLanguage, VAULT_LOCKED};
 
 pub const TRAY_ID: &str = "private-vault-tray";
 const MENU_SHOW: &str = "tray-show";
@@ -20,11 +20,10 @@ const MENU_LOCK: &str = "tray-lock";
 const MENU_QUIT: &str = "tray-quit";
 
 /// 托盘文案（zh / en）；语言由前端在启动与切换时推给 Rust（`set_tray_language`）。
-fn labels(language: &str) -> [&'static str; 3] {
-    if language == "en" {
-        ["Show Private Vault", "Lock vault", "Quit"]
-    } else {
-        ["显示主窗口", "锁定保险箱", "退出"]
+fn labels(language: TrayLanguage) -> [&'static str; 3] {
+    match language {
+        TrayLanguage::En => ["Show Private Vault", "Lock vault", "Quit"],
+        TrayLanguage::Zh => ["显示主窗口", "锁定保险箱", "退出"],
     }
 }
 
@@ -66,7 +65,7 @@ pub fn refresh_menu(app: &AppHandle) -> tauri::Result<()> {
 }
 
 fn build_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
-    let [show, lock, quit] = labels(&app.state::<AppState>().tray_language());
+    let [show, lock, quit] = labels(app.state::<AppState>().tray_language());
     let show = MenuItem::with_id(app, MENU_SHOW, show, true, None::<&str>)?;
     let lock = MenuItem::with_id(app, MENU_LOCK, lock, true, None::<&str>)?;
     let quit = MenuItem::with_id(app, MENU_QUIT, quit, true, None::<&str>)?;

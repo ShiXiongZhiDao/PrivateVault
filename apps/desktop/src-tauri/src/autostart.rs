@@ -15,11 +15,10 @@
 #![cfg(target_os = "windows")]
 
 use windows::Win32::Foundation::ERROR_FILE_NOT_FOUND;
-use windows::Win32::System::Registry::{
-    HKEY, HKEY_CURRENT_USER, KEY_QUERY_VALUE, KEY_SET_VALUE, REG_SZ, REG_VALUE_TYPE, RegCloseKey,
-    RegDeleteValueW, RegOpenKeyExW, RegQueryValueExW, RegSetValueExW,
-};
+use windows::Win32::System::Registry::{REG_SZ, RegCloseKey, RegDeleteValueW, RegSetValueExW};
 use windows::core::HSTRING;
+
+use crate::win_registry::{open_key, read_bytes, read_string};
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 const APPROVED_KEY: &str =
@@ -41,7 +40,7 @@ fn command_line() -> Result<String, String> {
 
 /// 当前是否已开启自启（含任务管理器禁用判定）。
 pub fn is_enabled() -> bool {
-    let Some(command) = read_value(RUN_KEY, VALUE_NAME) else {
+    let Some(command) = read_string(RUN_KEY, VALUE_NAME) else {
         return false;
     };
     if command.is_empty() {
@@ -88,14 +87,17 @@ pub fn set_enabled(enabled: bool) -> Result<(), String> {
 }
 
 /// 已开启时把 Run 键里的命令行对齐到当前 exe（升级、换目录后自愈）。
+///
+/// 调试构建不参与：`tauri dev` 启动的是 `target\debug\privatevault.exe`，若在这里
+/// 同步，会把用户真实的登录启动项改指到调试产物。
 pub fn sync_command_line() {
-    if !is_enabled() {
+    if cfg!(debug_assertions) || !is_enabled() {
         return;
     }
     let Ok(expected) = command_line() else {
         return;
     };
-    if read_value(RUN_KEY, VALUE_NAME).as_deref() != Some(expected.as_str()) {
+    if read_string(RUN_KEY, VALUE_NAME).as_deref() != Some(expected.as_str()) {
         let _ = set_enabled(true);
     }
 }
@@ -110,76 +112,6 @@ fn clear_startup_approved_block() {
         let _ = RegDeleteValueW(key, &name);
         let _ = RegCloseKey(key);
     }
-}
-
-fn open_key(path: &str, write: bool) -> Option<HKEY> {
-    let mut key = HKEY::default();
-    let access = if write {
-        KEY_SET_VALUE
-    } else {
-        KEY_QUERY_VALUE
-    };
-    let result = unsafe {
-        RegOpenKeyExW(
-            HKEY_CURRENT_USER,
-            &HSTRING::from(path),
-            Some(0),
-            access,
-            &mut key,
-        )
-    };
-    (!result.is_err()).then_some(key)
-}
-
-/// 读字符串值（REG_SZ 的 UTF-16 数据），不存在或为空返回 `None`。
-fn read_value(path: &str, name: &str) -> Option<String> {
-    let bytes = read_bytes(path, name)?;
-    if bytes.len() < 2 {
-        return None;
-    }
-    let units: Vec<u16> = bytes
-        .as_chunks::<2>()
-        .0
-        .iter()
-        .map(|chunk| u16::from_le_bytes(*chunk))
-        .collect();
-    let text = String::from_utf16_lossy(&units);
-    let text = text.trim_end_matches('\0');
-    (!text.is_empty()).then(|| text.to_owned())
-}
-
-fn read_bytes(path: &str, name: &str) -> Option<Vec<u8>> {
-    let key = open_key(path, false)?;
-    let name = HSTRING::from(name);
-    let mut kind = REG_VALUE_TYPE::default();
-    let mut len: u32 = 0;
-    let probe =
-        unsafe { RegQueryValueExW(key, &name, None, Some(&mut kind), None, Some(&mut len)) };
-    if probe.is_err() || len == 0 {
-        unsafe {
-            let _ = RegCloseKey(key);
-        };
-        return None;
-    }
-    let mut buffer = vec![0u8; len as usize];
-    let read = unsafe {
-        RegQueryValueExW(
-            key,
-            &name,
-            None,
-            Some(&mut kind),
-            Some(buffer.as_mut_ptr()),
-            Some(&mut len),
-        )
-    };
-    unsafe {
-        let _ = RegCloseKey(key);
-    };
-    if read.is_err() {
-        return None;
-    }
-    buffer.truncate(len as usize);
-    Some(buffer)
 }
 
 #[cfg(test)]
@@ -206,7 +138,7 @@ mod tests {
         let was_enabled = is_enabled();
         set_enabled(true).expect("enable autostart");
         assert!(is_enabled(), "开启后 is_enabled 应为 true");
-        let command = read_value(RUN_KEY, VALUE_NAME).expect("Run 值应存在");
+        let command = read_string(RUN_KEY, VALUE_NAME).expect("Run 值应存在");
         assert!(
             command.contains(BACKGROUND_FLAG),
             "命令行应带后台参数：{command}"

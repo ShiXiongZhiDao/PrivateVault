@@ -27,6 +27,8 @@ mod registry;
 mod tray;
 mod video;
 mod viewer;
+#[cfg(target_os = "windows")]
+mod win_registry;
 
 const TASK_PROGRESS: &str = "task://progress";
 const TASK_COMPLETED: &str = "task://completed";
@@ -69,6 +71,20 @@ impl From<vault_security::SafeError> for SafeError {
             category: error.category.to_owned(),
             code: error.code,
         }
+    }
+}
+
+/// ADR-0042：托盘菜单文案语言（前端推送的生效界面语言）。
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum TrayLanguage {
+    #[default]
+    Zh,
+    En,
+}
+
+impl TrayLanguage {
+    pub fn from_ui_language(value: &str) -> Self {
+        if value == "en" { Self::En } else { Self::Zh }
     }
 }
 
@@ -161,7 +177,7 @@ pub struct AppState {
     viewer_windows: viewer::ViewerWindowRegistry,
     viewer_rect_path: PathBuf,
     /// ADR-0042：托盘菜单文案语言（前端推送的生效语言：zh / en）。
-    tray_language: Mutex<String>,
+    tray_language: Mutex<TrayLanguage>,
     /// ADR-0042：托盘「退出」已经把关闭语义改成真正退出，关闭事件不再拦截。
     exiting: AtomicBool,
 }
@@ -241,21 +257,21 @@ impl AppState {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.join("viewer-window.json"),
-            tray_language: Mutex::new("zh".to_owned()),
+            tray_language: Mutex::new(TrayLanguage::default()),
             exiting: AtomicBool::new(false),
         })
     }
 
-    fn tray_language(&self) -> String {
+    fn tray_language(&self) -> TrayLanguage {
         self.tray_language
             .lock()
-            .map(|language| language.clone())
-            .unwrap_or_else(|_| "zh".to_owned())
+            .map(|language| *language)
+            .unwrap_or_default()
     }
 
     fn set_tray_language(&self, language: &str) {
         if let Ok(mut current) = self.tray_language.lock() {
-            *current = if language == "en" { "en" } else { "zh" }.to_owned();
+            *current = TrayLanguage::from_ui_language(language);
         }
     }
 
@@ -839,8 +855,9 @@ fn get_autostart_status() -> bool {
 
 /// ADR-0042：开启/关闭开机自启，返回写入后的真实状态。
 #[tauri::command]
-fn set_autostart(enabled: bool) -> Result<bool, String> {
-    autostart::set_enabled(enabled)?;
+fn set_autostart(enabled: bool) -> CommandResult<bool> {
+    autostart::set_enabled(enabled)
+        .map_err(|message| SafeError::from(VaultError::Io(io::Error::other(message))))?;
     Ok(autostart::is_enabled())
 }
 
@@ -857,61 +874,9 @@ const INSTALL_EXE_NAME: &str = "privatevault.exe";
 /// 读取 HKCU 卸载键的 `InstallLocation`；读不到返回 `None`。
 #[cfg(target_os = "windows")]
 fn read_hkcu_install_location() -> Option<String> {
-    use windows::Win32::System::Registry::{
-        HKEY, HKEY_CURRENT_USER, KEY_QUERY_VALUE, REG_VALUE_TYPE, RegCloseKey, RegOpenKeyExW,
-        RegQueryValueExW,
-    };
-    use windows::core::HSTRING;
-
     const UNINSTALL_KEY: &str =
         r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Private Vault";
-
-    unsafe {
-        let mut key = HKEY::default();
-        if RegOpenKeyExW(
-            HKEY_CURRENT_USER,
-            &HSTRING::from(UNINSTALL_KEY),
-            Some(0),
-            KEY_QUERY_VALUE,
-            &mut key,
-        )
-        .is_err()
-        {
-            return None;
-        }
-
-        let name = HSTRING::from("InstallLocation");
-        let mut kind = REG_VALUE_TYPE::default();
-        let mut len: u32 = 0;
-        let probe = RegQueryValueExW(key, &name, None, Some(&mut kind), None, Some(&mut len));
-        if probe.is_err() || len == 0 {
-            let _ = RegCloseKey(key);
-            return None;
-        }
-
-        let mut buffer = vec![0u8; len as usize];
-        let read = RegQueryValueExW(
-            key,
-            &name,
-            None,
-            Some(&mut kind),
-            Some(buffer.as_mut_ptr()),
-            Some(&mut len),
-        );
-        let _ = RegCloseKey(key);
-        if read.is_err() {
-            return None;
-        }
-
-        let units: Vec<u16> = buffer
-            .as_chunks::<2>()
-            .0
-            .iter()
-            .map(|pair| u16::from_le_bytes(*pair))
-            .take_while(|unit| *unit != 0)
-            .collect();
-        Some(String::from_utf16_lossy(&units))
-    }
+    win_registry::read_string(UNINSTALL_KEY, "InstallLocation")
 }
 
 /// 当前 exe 是否由 NSIS 安装器安装。
@@ -1057,13 +1022,15 @@ pub fn run() {
                         if close_app.state::<AppState>().is_exiting() {
                             return;
                         }
+                        // ADR-0028：主窗口关闭即关闭视频播放窗与全部查看器窗口。
+                        // 无论最终是隐藏还是退出，这两个清理都要执行（无托盘时退回
+                        // 「关闭即退出」，但同样要先保存进度、关闭子窗口）。
+                        close_app.state::<AppState>().close_video_player();
+                        viewer::close_all(&close_app);
                         // 有托盘：关闭只是隐藏（进程与保险箱会话继续）；
                         // 没有托盘：保持旧的「关闭即退出」，避免隐藏后无处唤回。
                         if close_app.tray_by_id(tray::TRAY_ID).is_some() {
                             api.prevent_close();
-                            close_app.state::<AppState>().close_video_player();
-                            // ADR-0028：主窗口关闭即关闭全部查看器窗口。
-                            viewer::close_all(&close_app);
                             if let Some(window) = close_app.get_webview_window("main") {
                                 let _ = window.hide();
                             }
@@ -1388,7 +1355,7 @@ mod tests {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.0.join("viewer-window.json"),
-            tray_language: Mutex::new("zh".to_owned()),
+            tray_language: Mutex::new(TrayLanguage::default()),
             exiting: AtomicBool::new(false),
         };
         let container = directory.0.join("secret.PVAULT");
@@ -1430,7 +1397,7 @@ mod tests {
             video_lifecycle: Mutex::new(()),
             viewer_windows: viewer::ViewerWindowRegistry::default(),
             viewer_rect_path: directory.0.join("viewer-window.json"),
-            tray_language: Mutex::new("zh".to_owned()),
+            tray_language: Mutex::new(TrayLanguage::default()),
             exiting: AtomicBool::new(false),
         };
 

@@ -160,8 +160,8 @@ python scripts/generate_checksums.py \
 The resulting files are:
 
 ```text
-release/2.0.0/Private Vault_2.0.0_x64-setup.exe
-release/2.0.0/Private Vault_2.0.0_x64-setup.exe.sig
+release/2.0.0/PrivateVault_2.0.0_x64-setup.exe
+release/2.0.0/PrivateVault_2.0.0_x64-setup.exe.sig
 release/2.0.0/Private-Vault-2.0.0-portable.zip
 release/2.0.0/SHA256SUMS.txt
 ```
@@ -210,19 +210,19 @@ Put the installer, portable ZIP, and `SHA256SUMS.txt` in the same directory. Wit
 sha256sum -c SHA256SUMS.txt
 ```
 
-`latest.json` and `Private Vault_<version>_x64-setup.exe.sig` are updater metadata and are not covered by `SHA256SUMS.txt`. The application verifies the installer signature against the embedded minisign public key before running it; manual verification requires a minisign-compatible tool and that public key.
+`latest.json` and `PrivateVault_<version>_x64-setup.exe.sig` are updater metadata and are not covered by `SHA256SUMS.txt`. The application verifies the installer signature against the embedded minisign public key before running it; manual verification requires a minisign-compatible tool and that public key.
 
 With Windows PowerShell, compute each hash and compare it with the corresponding manifest line:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 "Private Vault_2.0.0_x64-setup.exe"
+Get-FileHash -Algorithm SHA256 "PrivateVault_2.0.0_x64-setup.exe"
 Get-FileHash -Algorithm SHA256 Private-Vault-2.0.0-portable.zip
 ```
 
 To regenerate the manifest locally, use portable Python 3 and the standard-library-only generator:
 
 ```powershell
-python scripts/generate_checksums.py --output SHA256SUMS.txt "Private Vault_2.0.0_x64-setup.exe" Private-Vault-2.0.0-portable.zip
+python scripts/generate_checksums.py --output SHA256SUMS.txt "PrivateVault_2.0.0_x64-setup.exe" Private-Vault-2.0.0-portable.zip
 ```
 
 The generator accepts regular files, sorts entries by case-insensitive filename, rejects ambiguous duplicate names and unrepresentable names, and writes standard `hex-hash  filename` lines with LF endings. It does not download anything or verify signatures.

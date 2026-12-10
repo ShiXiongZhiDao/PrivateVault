@@ -6,7 +6,7 @@ import AppSidebar from "./components/AppSidebar.vue";
 import AppTitleBar from "./components/AppTitleBar.vue";
 import TempCleanupDialog from "./components/TempCleanupDialog.vue";
 import { i18n } from "./i18n";
-import { api } from "./services/tauri";
+import { api, isDesktop } from "./services/tauri";
 import { useSettingsStore } from "./stores/settings";
 import { useTaskStore } from "./stores/tasks";
 import { useUpdaterStore } from "./stores/updater";
@@ -32,7 +32,7 @@ function applyLanguage() {
   i18n.global.locale.value = settings.resolvedLanguage;
   document.documentElement.lang = settings.resolvedLanguage === "zh" ? "zh-CN" : "en";
   // ADR-0042：托盘菜单文案跟随生效语言；浏览器 mock 模式没有托盘。
-  if ("__TAURI_INTERNALS__" in window) {
+  if (isDesktop()) {
     void api.setTrayLanguage(settings.resolvedLanguage).catch(() => {});
   }
 }
@@ -57,7 +57,7 @@ async function bind<T>(name: string, handler: (event: { payload: T }) => void) {
 }
 
 onMounted(async () => {
-  if (!("__TAURI_INTERNALS__" in window)) {
+  if (!isDesktop()) {
     settings.loaded = true;
     applyTheme();
     applyLanguage();
