@@ -3858,7 +3858,7 @@ checksum = "925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c"
 
 [[package]]
 name = "privatevault"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "http",
  "image",
@@ -3946,7 +3946,7 @@ dependencies = [
 
 [[package]]
 name = "pv-xtask"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "base64 0.22.1",
  "blake2",
@@ -6036,7 +6036,7 @@ dependencies = [
 
 [[package]]
 name = "vault-bench"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "secrecy",
  "serde_json",
@@ -6050,7 +6050,7 @@ dependencies = [
 
 [[package]]
 name = "vault-components"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "base64 0.22.1",
  "blake2",
@@ -6069,7 +6069,7 @@ dependencies = [
 
 [[package]]
 name = "vault-core"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "serde",
  "vault-engine",
@@ -6078,7 +6078,7 @@ dependencies = [
 
 [[package]]
 name = "vault-crypto"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "aead",
  "argon2",
@@ -6096,7 +6096,7 @@ dependencies = [
 
 [[package]]
 name = "vault-engine"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "secrecy",
  "serde",
@@ -6109,7 +6109,7 @@ dependencies = [
 
 [[package]]
 name = "vault-format"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -6120,7 +6120,7 @@ dependencies = [
 
 [[package]]
 name = "vault-io"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -6132,7 +6132,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-backup"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "secrecy",
  "sha2 0.11.2",
@@ -6146,7 +6146,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-core"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "vault-io",
  "vault-manager-backup",
@@ -6157,7 +6157,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-engine"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "image",
  "secrecy",
@@ -6176,7 +6176,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-format"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "getrandom 0.4.3",
  "secrecy",
@@ -6186,7 +6186,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-media"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "ammonia",
  "encoding_rs",
@@ -6206,7 +6206,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-store"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "vault-crypto",
  "vault-io",
@@ -6218,7 +6218,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-testkit"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -6230,14 +6230,14 @@ dependencies = [
 
 [[package]]
 name = "vault-security"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "vault-testkit"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "hex",
  "secrecy",
@@ -6248,7 +6248,7 @@ dependencies = [
 
 [[package]]
 name = "vault-video-player"
-version = "2.1.4"
+version = "2.1.5"
 dependencies = [
  "env_logger",
  "libloading 0.9.1",

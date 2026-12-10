@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/docs-en%20%C2%B7%20zh-orange" alt="English and Chinese docs">
   <img src="https://img.shields.io/badge/privacy-local%20only-green" alt="Runs entirely on your machine">
-  <img src="https://img.shields.io/badge/release-v2.1.4-green" alt="v2.1.4">
+  <img src="https://img.shields.io/badge/release-v2.1.5-green" alt="v2.1.5">
 </p>
 
 <p align="center"><img src="docs/assets/quickstart/01-unlock.png" alt="Private Vault door" width="880"></p>

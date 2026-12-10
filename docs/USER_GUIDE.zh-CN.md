@@ -1,10 +1,10 @@
-# Private Vault 2.1.4 用户教程
+# Private Vault 2.1.5 用户教程
 
-Private Vault 2.1.4 把原来的**单文件工具**与 **Manager 保险箱**放在同一个应用里。本教程两者都讲；`.pvault` 容器格式与阶段一工作流保持不变。
+Private Vault 2.1.5 把原来的**单文件工具**与 **Manager 保险箱**放在同一个应用里。本教程两者都讲；`.pvault` 容器格式与阶段一工作流保持不变。
 
 ## 1. 安装与启动
 
-1. 运行 `PrivateVault_2.1.4_x64-setup.exe`，按当前用户安装。安装器提供简体中文与 English。
+1. 运行 `PrivateVault_2.1.5_x64-setup.exe`，按当前用户安装。安装器提供简体中文与 English。
 2. 需要 Microsoft Edge WebView2 Runtime（x64）。Windows 11 自带；若系统缺少，安装器会下载引导程序，因此首次安装可能需要联网。
 3. 启动 Private Vault。默认启动页是**保险箱**；可在**设置 → 启动页面**改为**加密 / 解密**。
 4. 保险箱与容器操作都不需要账号或网络。唯一的联网动作是更新检查和关于页的二维码图片（从公开图床加载）。
