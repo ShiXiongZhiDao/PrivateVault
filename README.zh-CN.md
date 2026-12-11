@@ -7,10 +7,10 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/docs-zh%20%C2%B7%20en-orange" alt="中英文文档">
   <img src="https://img.shields.io/badge/privacy-local%20only-green" alt="全程本机，不上传">
-  <img src="https://img.shields.io/badge/release-v2.1.6-green" alt="v2.1.6">
+  <img src="https://img.shields.io/badge/release-v2.1.7-green" alt="v2.1.7">
 </p>
 
-<p align="center"><img src="docs/assets/quickstart/01-unlock.png" alt="Private Vault 金库门解锁页" width="880"></p>
+<p align="center"><img src="docs/assets/quickstart/unlock.webp" alt="Private Vault 金库门解锁页" width="880"></p>
 
 ## ⬇️ 下载
 

@@ -4,7 +4,7 @@
 <p align="center">Your Files. Your Keys. Your Control.</p>
 <p align="center">Local-first · Privacy-focused · Open Source</p>
 
-<p align="center"><img src="assets/quickstart/01-unlock.png" alt="Private Vault door" width="880"></p>
+<p align="center"><img src="assets/quickstart/unlock.webp" alt="Private Vault door" width="880"></p>
 
 ## 1. What Private Vault is
 

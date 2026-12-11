@@ -423,7 +423,7 @@ dependencies = [
 
 [[package]]
 name = "vault-crypto"
-version = "2.1.6"
+version = "2.1.7"
 dependencies = [
  "aead",
  "argon2",
@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "vault-format"
-version = "2.1.6"
+version = "2.1.7"
 dependencies = [
  "serde",
  "vault-crypto",
@@ -450,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "vault-manager-format"
-version = "2.1.6"
+version = "2.1.7"
 dependencies = [
  "getrandom",
  "secrecy",
@@ -469,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "vault-security"
-version = "2.1.6"
+version = "2.1.7"
 dependencies = [
  "thiserror",
 ]
