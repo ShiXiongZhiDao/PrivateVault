@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/docs-en%20%C2%B7%20zh-orange" alt="English and Chinese docs">
   <img src="https://img.shields.io/badge/privacy-local%20only-green" alt="Runs entirely on your machine">
-  <img src="https://img.shields.io/badge/release-v2.1.5-green" alt="v2.1.5">
+  <img src="https://img.shields.io/badge/release-v2.1.6-green" alt="v2.1.6">
 </p>
 
 <p align="center"><img src="docs/assets/quickstart/01-unlock.png" alt="Private Vault door" width="880"></p>
@@ -20,6 +20,15 @@ Windows 10/11 x64. Pick one:
 | --- | --- | --- | --- |
 | Installer | `PrivateVault_<version>_x64-setup.exe` | Installs for the current user; UI in English or Simplified Chinese; supports in-app updates | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
 | Portable | `Private-Vault-<version>-portable.zip` | Unzip and run; new versions must be downloaded manually | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
+
+**Mirrors** — if GitHub or Gitee is slow, third-party mirrors also carry the release:
+
+| Mirror | Link | Code |
+| --- | --- | --- |
+| Baidu Pan | <https://pan.baidu.com/s/1rS9cotngD9lopjQYM8K3DQ> | `0n04` |
+| Quark | <https://pan.quark.cn/s/c853c4c723d5> | `JFzU` |
+
+Mirrors are third-party services and may lag behind the release; check the SHA-256 in `SHA256SUMS.txt` from the release page before installing.
 
 Windows 11 includes WebView2; if it is missing, the installer downloads it, so a first install may need internet. Encryption and decryption themselves never need a network.
 
@@ -58,9 +67,11 @@ The vault door, the file list, a PDF previewed inside the vault, and the single-
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/assets/quickstart/04-single-file.png" alt="Single-file encrypt entry" width="440"><br><sub>Single-file encrypt / decrypt / verify</sub></td>
-    <td align="center" width="50%"><img src="docs/assets/quickstart/unlock.gif" alt="Unlocking the vault" width="440"><br><sub>Unlock: dial → door → inside the vault</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/unlock.webp" alt="Unlocking the vault" width="440"><br><sub>Unlock: dial → door → inside the vault · <a href="docs/assets/quickstart/unlock.mp4">▶ MP4</a></sub></td>
   </tr>
 </table>
+
+The unlock clip above loops as an animated WebP (14 s, full colour); the MP4 link under it is the original recording.
 
 ## 🚀 Quick start
 

@@ -140,6 +140,9 @@ Private Vault 以 **GPL-3.0-or-later** 发布，源码、格式规范与测试�
 - Gitee：<https://gitee.com/ShiXiongZhiDao/PrivateVault>
 - 项目官网：<https://shixiongzhidao.cn/apps/>
 - 软件发布：<https://github.com/ShiXiongZhiDao/PrivateVault/releases>
+- 网盘镜像：[百度网盘](https://pan.baidu.com/s/1rS9cotngD9lopjQYM8K3DQ)（提取码 `0n04`）· [夸克网盘](https://pan.quark.cn/s/c853c4c723d5)（提取码 `JFzU`）
+
+网盘为第三方副本，更新可能滞后；下载后请用发布页的 `SHA256SUMS.txt` 核对 SHA-256 再安装。
 
 延伸阅读：[用户教程](USER_GUIDE.zh-CN.md) · [安全说明](SECURITY.md) · [威胁模型](THREAT_MODEL.md) · [格式规范](FORMAT.md) · [发布说明](../RELEASE_NOTES.md)
 

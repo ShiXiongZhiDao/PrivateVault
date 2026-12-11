@@ -140,6 +140,9 @@ Private Vault is released under **GPL-3.0-or-later**; the source, the format spe
 - Gitee: <https://gitee.com/ShiXiongZhiDao/PrivateVault>
 - Website: <https://shixiongzhidao.cn/apps/>
 - Releases: <https://github.com/ShiXiongZhiDao/PrivateVault/releases>
+- Mirrors: [Baidu Pan](https://pan.baidu.com/s/1rS9cotngD9lopjQYM8K3DQ) (code `0n04`) · [Quark](https://pan.quark.cn/s/c853c4c723d5) (code `JFzU`)
+
+Mirror downloads are third-party copies and may lag behind the release; verify them against `SHA256SUMS.txt` from the release page before installing.
 
 Further reading: [user guide](USER_GUIDE.en-US.md) · [security notes](SECURITY.md) · [threat model](THREAT_MODEL.md) · [format](FORMAT.md) · [release notes](../RELEASE_NOTES.md)
 

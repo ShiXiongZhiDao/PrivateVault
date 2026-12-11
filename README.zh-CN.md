@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-blue" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/docs-zh%20%C2%B7%20en-orange" alt="中英文文档">
   <img src="https://img.shields.io/badge/privacy-local%20only-green" alt="全程本机，不上传">
-  <img src="https://img.shields.io/badge/release-v2.1.5-green" alt="v2.1.5">
+  <img src="https://img.shields.io/badge/release-v2.1.6-green" alt="v2.1.6">
 </p>
 
 <p align="center"><img src="docs/assets/quickstart/01-unlock.png" alt="Private Vault 金库门解锁页" width="880"></p>
@@ -20,6 +20,15 @@ Windows 10/11 x64。二选一：
 | --- | --- | --- | --- |
 | 安装版 | `PrivateVault_<版本号>_x64-setup.exe` | 按当前用户安装，界面可选简体中文或 English；支持应用内更新 | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
 | 便携版 | `Private-Vault-<版本号>-portable.zip` | 解压即用；新版本需手动下载 | [Gitee](https://gitee.com/ShiXiongZhiDao/PrivateVault/releases) · [GitHub](https://github.com/ShiXiongZhiDao/PrivateVault/releases) |
+
+**网盘镜像** —— GitHub / Gitee 访问慢时，也可以从第三方网盘获取：
+
+| 网盘 | 链接 | 提取码 |
+| --- | --- | --- |
+| 百度网盘 | <https://pan.baidu.com/s/1rS9cotngD9lopjQYM8K3DQ> | `0n04` |
+| 夸克网盘 | <https://pan.quark.cn/s/c853c4c723d5> | `JFzU` |
+
+网盘为第三方镜像，更新可能滞后；下载后请用发布页的 `SHA256SUMS.txt` 核对 SHA-256 再安装。
 
 ## 🗄️ 它是什么
 
@@ -56,9 +65,11 @@ Private Vault 是一个 Windows 桌面上的私人数字资产保险箱：照片
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/assets/quickstart/04-single-file.png" alt="单文件加密入口" width="440"><br><sub>单文件加密 / 解密 / 验证</sub></td>
-    <td align="center" width="50%"><img src="docs/assets/quickstart/unlock.gif" alt="解锁过程" width="440"><br><sub>解锁：转盘 → 开门 → 进入保险箱</sub></td>
+    <td align="center" width="50%"><img src="docs/assets/quickstart/unlock.webp" alt="解锁过程" width="440"><br><sub>解锁：转盘 → 开门 → 进入保险箱 · <a href="docs/assets/quickstart/unlock.mp4">▶ MP4</a></sub></td>
   </tr>
 </table>
+
+上面的解锁动画是 14 秒的 WebP 循环（全彩）；下方 MP4 链接为原始录屏。
 
 ## 🚀 快速开始
 

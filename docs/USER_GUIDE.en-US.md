@@ -1,10 +1,10 @@
-# Private Vault 2.1.5 User Guide
+# Private Vault 2.1.6 User Guide
 
-Private Vault 2.1.5 puts the original **single-file tool** and the **Manager vault** in one application. This guide covers both; the `.pvault` container format and its Phase 1 workflow are unchanged.
+Private Vault 2.1.6 puts the original **single-file tool** and the **Manager vault** in one application. This guide covers both; the `.pvault` container format and its Phase 1 workflow are unchanged.
 
 ## 1. Install and launch
 
-1. Run `PrivateVault_2.1.5_x64-setup.exe` and install for the current user. The installer offers English and Simplified Chinese.
+1. Run `PrivateVault_2.1.6_x64-setup.exe` and install for the current user. The installer offers English and Simplified Chinese.
 2. Microsoft Edge WebView2 Runtime (x64) is required. Windows 11 includes it; if it is missing, the installer downloads the bootstrapper, so a first install may need internet.
 3. Launch Private Vault. The startup page is **Vault** by default; **Settings → Startup page** can switch it to **Encrypt / Decrypt**.
 4. Vault and container operations work without an account or network. The only network requests are the update check and the About page QR images, which load from a public image host.

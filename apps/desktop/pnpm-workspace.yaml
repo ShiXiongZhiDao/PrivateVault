@@ -1,3 +1,8 @@
 allowBuilds:
   core-js: false
   es5-ext: false
+
+# epubjs@0.3.93 pins @xmldom/xmldom ^0.7.5, which has published XML parsing
+# advisories. 0.8.15 is the fixed patch line with the same 0.8 API surface.
+overrides:
+  '@xmldom/xmldom': 0.8.15
